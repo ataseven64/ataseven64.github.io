@@ -94,7 +94,7 @@ const competitions = [
   },
   {
     name: "Dream Games Career Days",
-    result: "Top 3 in the case competition",
+    result: "",
     org: "Case on developing and launching a mobile game",
     date: "Mar 2024",
   },
@@ -418,9 +418,11 @@ export default function ResumeBlock() {
                         c.name
                       )}
                     </p>
-                    <p className="prose" style={{ fontSize: "1rem", color: "var(--paper)", marginBottom: "0.2rem" }}>
-                      {c.result}
-                    </p>
+                    {c.result && (
+                      <p className="prose" style={{ fontSize: "1rem", color: "var(--paper)", marginBottom: "0.2rem" }}>
+                        {c.result}
+                      </p>
+                    )}
                     <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginBottom: "0.6rem" }}>
                       {c.org}
                     </p>
