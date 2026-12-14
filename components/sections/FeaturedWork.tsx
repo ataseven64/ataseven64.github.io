@@ -30,7 +30,7 @@ const studies: Study[] = [
   {
     slug: "seom",
     title: "SEOM",
-    live: { href: "https://sevenforge.tech/seom/", label: "Visit SEOM" },
+    live: { href: "https://burakataseven.com/products/seom/", label: "Visit SEOM" },
     status: { label: "Live", kind: "live" },
     role: "Founder & product manager",
     oneliner:

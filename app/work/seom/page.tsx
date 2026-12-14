@@ -29,7 +29,7 @@ export default function Seom() {
         { value: "10/10", label: "Score repeatability" },
       ]}
       tech={["TypeScript", "React", "Vite", "Supabase", "Cloudflare Workers", "AI coding agents"]}
-      demo="https://sevenforge.tech/seom/"
+      demo="https://burakataseven.com/products/seom/"
       demoLabel="Visit SEOM"
     >
       <Section title="The problem">

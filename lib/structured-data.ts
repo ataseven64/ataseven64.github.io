@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 // one person, and which other profiles belong to the same person. This is
 // what Google uses to connect searches for your name to this site.
 export function personJsonLd() {
-  const sameAs = [site.linkedin, site.github, "https://sevenforge.tech/seom/"].filter(Boolean);
+  const sameAs = [site.linkedin, site.github, "https://burakataseven.com/products/seom/"].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -21,7 +21,7 @@ export function personJsonLd() {
           { "@type": "CollegeOrUniversity", name: "Boston University Questrom School of Business" },
           { "@type": "CollegeOrUniversity", name: "Sabancı University" },
         ],
-        worksFor: { "@type": "Organization", name: "SEOM", url: "https://sevenforge.tech/seom/" },
+        worksFor: { "@type": "Organization", name: "SEOM", url: "https://burakataseven.com/products/seom/" },
         knowsAbout: ["Business analytics", "Machine learning", "Data science", "SQL", "Python", "PySpark", "AI agents", "LLM evaluation", "SEO"],
         sameAs,
       },

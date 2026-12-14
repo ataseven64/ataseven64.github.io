@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://burakataseven.com/sitemap.xml
+Sitemap: https://burakataseven.com/products/seom/sitemap.xml
