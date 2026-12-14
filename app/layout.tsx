@@ -50,6 +50,9 @@ export const metadata: Metadata = {
     description: site.shortDescription,
     images: [ogImage],
   },
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  keywords: [site.name, "Burak Ataseven portfolio", "business analytics", "data science", "SEOM", "Boston University MSBA"],
   robots: {
     index: true,
     follow: true,

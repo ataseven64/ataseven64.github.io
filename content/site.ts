@@ -13,7 +13,7 @@ export const site = {
 
   // Short description for Google / link previews
   description:
-    "M.S. in Business Analytics from Boston University and founder of SEOM. I build data products, analyze big datasets, and ship AI tools with a human in the loop.",
+    "Burak Ataseven is a business analytics graduate (M.S., Boston University) and founder of SEOM. Portfolio of data, machine learning and AI projects.",
   shortDescription: "Analytics and AI products, built with a human in the loop.",
 
   // Contact & links
