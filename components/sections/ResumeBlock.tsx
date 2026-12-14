@@ -22,13 +22,6 @@ const education = [
     notes: ["Double major", "High Honor Dean's List"],
   },
   {
-    degree: "Executive Workshop Program (part-time)",
-    institution: "Young Executive Academy, Türkiye",
-    period: "Dec 2020 – May 2021",
-    notes: ["Certificate of attendance", "Marketing and Data Analysis"],
-    text: "Six months of workshops led by industry leaders on strategic decision-making, digital transformation, and sustainable business models.",
-  },
-  {
     degree: "High School Diploma",
     institution: "SAKAL High School, Uşak, Turkey",
     period: "Graduated 2018",
@@ -107,7 +100,14 @@ const competitions = [
   },
 ];
 
-const certifications = [
+const certifications: { name: string; issuer: string; date: string; text?: string; notes?: string[] }[] = [
+  {
+    name: "Executive Workshop Program (part-time)",
+    issuer: "Young Executive Academy, Türkiye",
+    date: "Dec 2020 – May 2021",
+    text: "Six months of workshops led by industry leaders on strategic decision-making, digital transformation, and sustainable business models.",
+    notes: ["Certificate of attendance", "Marketing and Data Analysis"],
+  },
   { name: "Google Analytics Certification", issuer: "Google", date: "" },
 ];
 
@@ -399,11 +399,6 @@ export default function ResumeBlock() {
                     <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginBottom: "0.6rem" }}>
                       {e.institution}
                     </p>
-                    {"text" in e && e.text && (
-                      <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginBottom: "0.6rem" }}>
-                        {e.text}
-                      </p>
-                    )}
                     <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
                       <span className="pill" style={{ color: "var(--accent)", borderColor: "var(--accent-dim)" }}>
                         {e.period}
@@ -455,9 +450,28 @@ export default function ResumeBlock() {
                     <p className="display" style={{ fontSize: "1.0625rem", fontWeight: 600, letterSpacing: "-0.01em", marginBottom: "0.25rem" }}>
                       {c.name}
                     </p>
-                    <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)" }}>
-                      {c.issuer}{c.date ? ` · ${c.date}` : ""}
+                    <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginBottom: c.text || c.notes ? "0.6rem" : 0 }}>
+                      {c.issuer}{c.date && !c.notes ? ` · ${c.date}` : ""}
                     </p>
+                    {c.text && (
+                      <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginBottom: "0.6rem" }}>
+                        {c.text}
+                      </p>
+                    )}
+                    {c.notes && (
+                      <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                        {c.date && (
+                          <span className="pill" style={{ color: "var(--accent)", borderColor: "var(--accent-dim)" }}>
+                            {c.date}
+                          </span>
+                        )}
+                        {c.notes.map((n) => (
+                          <span key={n} className="pill">
+                            {n}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
