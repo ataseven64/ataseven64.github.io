@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import { DiscoverButton } from "@/components/ui/discover-button";
+import { FlipWords } from "@/components/ui/flip-words";
 
 const socialLinks = [
   { label: "LinkedIn", href: site.linkedin },
@@ -80,7 +81,9 @@ export default function Contact() {
             }}
           >
             {site.contact.headingStart}{" "}
-            <em style={{ fontFamily: "var(--font-body)", fontWeight: 400, color: "var(--accent)" }}>{site.contact.headingHighlight}</em>
+            <em style={{ fontFamily: "var(--font-body)", fontWeight: 400, color: "var(--accent)", paddingRight: "0.08em" }}>
+              <FlipWords words={site.contact.headingWords} duration={2600} />
+            </em>
             <br />
             {site.contact.headingEnd}
           </h2>

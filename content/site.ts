@@ -92,9 +92,11 @@ export const site = {
 
   // ── Contact ──
   contact: {
-    // Big heading: "<start> <highlight> <end>"
+    // Big heading: "<start> <highlight> <end>". The highlight cycles through
+    // headingWords (the first one shows first and for reduced-motion visitors).
     headingStart: "Let's",
     headingHighlight: "build",
+    headingWords: ["build", "create", "design", "launch", "shape"],
     headingEnd: "something.",
     text: "I'm looking for analytics, data science, and AI product roles. Open to a conversation, even if you're just exploring.",
   },
