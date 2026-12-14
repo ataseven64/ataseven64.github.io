@@ -9,7 +9,7 @@ export const site = {
   // Identity
   name: "Burak Ataseven",
   role: "Analytics & AI Products", // used in the browser tab title and share previews
-  url: "https://ataseven64.github.io", // where the site is published
+  url: "https://burakataseven.com", // where the site is published
 
   // Short description for Google / link previews
   description:
