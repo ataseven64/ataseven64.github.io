@@ -10,7 +10,7 @@ import type { ExpandableProject } from "@/components/ExpandableCard";
 const tier2: ExpandableProject[] = [
   {
     slug: "yelp",
-    title: "Yelp Business Performance & Customer Satisfaction",
+    title: "Yelp Business Analysis",
     course: "BU · BA775 · Business Analytics Toolbox",
     oneliner:
       "SQL and dashboard analysis of the Yelp Open Dataset (about 7M reviews and 150K businesses) to show where engagement concentrates, how categories perform, and what drives satisfaction.",
