@@ -280,7 +280,7 @@ export default function ResumeBlock() {
             </div>
             {site.resume && (
               <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn-pill">
-                Download PDF <span aria-hidden="true">↗</span>
+                View PDF <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>
