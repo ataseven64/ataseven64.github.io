@@ -171,7 +171,7 @@ const summary: { key: string; when: string; title: string; org: string; kind: Ki
   { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · graduated 2026 · GPA 3.8", kind: "School" },
   { key: "flo", when: "2023", title: "Data Analyst Intern", org: "FLO Retailing · demand forecasting on 10M+ rows", kind: "Work" },
   { key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Work" },
-  { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · graduated 2024", kind: "School" },
+  { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · graduated 2024", kind: "School" },
   { key: "yea", when: "2020 – 21", title: "Young Executive Academy", org: "Part-time workshop program · certificate of attendance", kind: "School" },
   { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
 ];
