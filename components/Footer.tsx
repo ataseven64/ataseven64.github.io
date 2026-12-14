@@ -31,7 +31,7 @@ export default function Footer() {
             className="eyebrow link-draw"
             style={{ letterSpacing: "0.1em", color: "var(--paper-dim)" }}
           >
-            Source ↗
+            Source ↗︎
           </a>}
         </div>
       </div>

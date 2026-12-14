@@ -132,7 +132,7 @@ export default function Hero() {
             {...(site.resume ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="btn-pill"
           >
-            Résumé <span aria-hidden="true">{site.resume ? "↗" : "↓"}</span>
+            Résumé <span aria-hidden="true">{site.resume ? "↗︎" : "↓"}</span>
           </a>
         </motion.div>
       </div>

@@ -133,11 +133,11 @@ export default function ChartChamp() {
           Team 2 presented on November 7, 2026. The full
           deck is in the{" "}
           <a href={SLIDES} target="_blank" rel="noopener noreferrer" className="link-draw" style={{ color: "var(--accent)" }}>
-            slides PDF ↗
+            slides PDF ↗︎
           </a>{" "}
           and the{" "}
           <a href={VIDEO} target="_blank" rel="noopener noreferrer" className="link-draw" style={{ color: "var(--accent)" }}>
-            2:42 demo video ↗
+            2:42 demo video ↗︎
           </a>{" "}
           walks through Safe Flight.
         </BodyText>

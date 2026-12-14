@@ -167,7 +167,7 @@ export default function CaseStudyLayout({
 
               {demo && (
                 <a href={demo} target="_blank" rel="noopener noreferrer" className="btn-accent" style={{ padding: "0.6rem 1rem" }}>
-                  {demoLabel} ↗
+                  {demoLabel} ↗︎
                 </a>
               )}
 
@@ -175,12 +175,12 @@ export default function CaseStudyLayout({
                 (Array.isArray(github) ? (
                   github.map((g, i) => (
                     <a key={g} href={g} target="_blank" rel="noopener noreferrer" className="btn-line" style={{ padding: "0.6rem 1rem" }}>
-                      GitHub{github.length > 1 ? ` ${i + 1}` : ""} ↗
+                      GitHub{github.length > 1 ? ` ${i + 1}` : ""} ↗︎
                     </a>
                   ))
                 ) : (
                   <a href={github} target="_blank" rel="noopener noreferrer" className="btn-line" style={{ padding: "0.6rem 1rem" }}>
-                    GitHub ↗
+                    GitHub ↗︎
                   </a>
                 ))}
             </motion.div>

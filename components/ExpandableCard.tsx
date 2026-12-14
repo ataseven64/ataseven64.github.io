@@ -191,7 +191,7 @@ export default function ExpandableCard({
                     className="btn-line"
                     style={{ padding: "0.6rem 1rem" }}
                   >
-                    GitHub ↗
+                    GitHub ↗︎
                   </a>
                 )}
                 {project.demo && (
@@ -202,7 +202,7 @@ export default function ExpandableCard({
                     className="btn-accent"
                     style={{ padding: "0.6rem 1rem" }}
                   >
-                    {project.demo2 ? "Dashboard 1 ↗" : "View ↗"}
+                    {project.demo2 ? "Dashboard 1 ↗︎" : "View ↗︎"}
                   </a>
                 )}
                 {project.demo2 && (
@@ -213,7 +213,7 @@ export default function ExpandableCard({
                     className="btn-accent"
                     style={{ padding: "0.6rem 1rem" }}
                   >
-                    Dashboard 2 ↗
+                    Dashboard 2 ↗︎
                   </a>
                 )}
               </div>

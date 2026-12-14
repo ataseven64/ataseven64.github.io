@@ -46,7 +46,7 @@ export default function DriveVideo({
             className="link-draw"
             style={{ color: "var(--accent)" }}
           >
-            Open in Drive ↗
+            Open in Drive ↗︎
           </a>
         </figcaption>
       )}

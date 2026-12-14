@@ -91,6 +91,7 @@ export default function Contact() {
                 display: "inline-grid",
                 position: "relative",
                 textAlign: "left",
+                marginLeft: "0.12em",
                 paddingRight: "0.08em",
               }}
             >
@@ -117,7 +118,7 @@ export default function Contact() {
             <DiscoverButton label={site.email} href={`mailto:${site.email}`} external />
             {socialLinks.map(({ label, href }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn-pill">
-                {label} <span aria-hidden="true">↗</span>
+                {label} <span aria-hidden="true">↗︎</span>
               </a>
             ))}
           </div>

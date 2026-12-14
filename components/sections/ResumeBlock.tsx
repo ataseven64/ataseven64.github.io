@@ -279,7 +279,7 @@ export default function ResumeBlock() {
             </div>
             {site.resume && (
               <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn-pill">
-                View PDF <span aria-hidden="true">↗</span>
+                View PDF <span aria-hidden="true">↗︎</span>
               </a>
             )}
           </div>
@@ -345,7 +345,7 @@ export default function ResumeBlock() {
                             className="link-draw"
                             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           >
-                            {p.name} <span aria-hidden="true" style={{ color: "var(--accent)" }}>{external ? "↗" : "→"}</span>
+                            {p.name} <span aria-hidden="true" style={{ color: "var(--accent)" }}>{external ? "↗︎" : "→"}</span>
                           </a>
                         ) : (
                           p.name

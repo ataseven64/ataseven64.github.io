@@ -203,11 +203,11 @@ function StudyText({ study, index }: { study: Study; index: number }) {
           rel={external ? "noopener noreferrer" : undefined}
           className="btn-pill study-link"
         >
-          Read the case study <span aria-hidden="true">{external ? "↗" : "→"}</span>
+          Read the case study <span aria-hidden="true">{external ? "↗︎" : "→"}</span>
         </Link>
         {study.live && (
           <a href={study.live.href} target="_blank" rel="noopener noreferrer" className="btn-pill study-link">
-            {study.live.label} <span aria-hidden="true">↗</span>
+            {study.live.label} <span aria-hidden="true">↗︎</span>
           </a>
         )}
       </div>
