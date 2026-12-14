@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { motion } from "motion/react";
 import { FileText, House, Layers, Mail, User } from "lucide-react";
 import { Dock, DockIcon } from "@/components/ui/dock";
@@ -106,6 +106,7 @@ function useActiveSection() {
 }
 
 export default function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [touch, setTouch] = useState(false);
   const hidden = false;
@@ -128,12 +129,23 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // On the home page, "/" links scroll back to the top instead of doing
+  // nothing (Next.js skips navigation to the page you are already on).
+  const toTop = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/") return;
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (window.location.hash) history.replaceState(null, "", "/");
+  };
+
   return (
     <>
       <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, pointerEvents: "none" }}>
         <div className="wrap" style={{ display: "flex", alignItems: "center", height: "64px" }}>
           <Link
             href="/"
+            onClick={toTop}
             className="display brand-pill"
             data-scrolled={scrolled}
             style={{
@@ -200,6 +212,7 @@ export default function Nav() {
                   ) : (
                     <Link
                       href={item.href}
+                      onClick={item.href === "/" ? toTop : undefined}
                       aria-label={item.label}
                       aria-current={isActive ? "location" : undefined}
                       className="dock-link"
