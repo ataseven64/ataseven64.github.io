@@ -20,8 +20,8 @@ export default function Home() {
         <Hero />
         <Stats />
         <FeaturedWork />
-        <About />
         <MoreProjects />
+        <About />
         <ResumeBlock />
         <Life />
         <Contact />

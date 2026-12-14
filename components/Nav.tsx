@@ -4,7 +4,8 @@ import { site } from "@/content/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { MouseEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { scrollInPage } from "@/lib/in-page-scroll";
 import { motion } from "motion/react";
 import { FileText, House, Layers, Mail, User } from "lucide-react";
 import { Dock, DockIcon } from "@/components/ui/dock";
@@ -62,8 +63,8 @@ const groups: Item[][] = [
 const sections: [id: string, owner: string][] = [
   ["hero", "hero"],
   ["work", "work"],
-  ["about", "about"],
   ["more-projects", "work"],
+  ["about", "about"],
   ["resume", "resume"],
   ["life", "about"],
   ["contact", "contact"],
@@ -106,7 +107,6 @@ function useActiveSection() {
 }
 
 export default function Nav() {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [touch, setTouch] = useState(false);
   const hidden = false;
@@ -129,23 +129,13 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // On the home page, "/" links scroll back to the top instead of doing
-  // nothing (Next.js skips navigation to the page you are already on).
-  const toTop = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (pathname !== "/") return;
-    e.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    if (window.location.hash) history.replaceState(null, "", "/");
-  };
-
   return (
     <>
       <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, pointerEvents: "none" }}>
         <div className="wrap" style={{ display: "flex", alignItems: "center", height: "64px" }}>
           <Link
             href="/"
-            onClick={toTop}
+            onClick={(e) => scrollInPage(e, "/")}
             className="display brand-pill"
             data-scrolled={scrolled}
             style={{
@@ -212,7 +202,7 @@ export default function Nav() {
                   ) : (
                     <Link
                       href={item.href}
-                      onClick={item.href === "/" ? toTop : undefined}
+                      onClick={(e) => scrollInPage(e, item.href)}
                       aria-label={item.label}
                       aria-current={isActive ? "location" : undefined}
                       className="dock-link"

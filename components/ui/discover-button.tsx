@@ -3,6 +3,7 @@
 // Adapted from ObsidianUI's discover-button (MIT). Renders a Next link for
 // in-site paths and a plain anchor for external, mailto and file links.
 import Link from "next/link";
+import { scrollInPage } from "@/lib/in-page-scroll";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import "./discover-button.css";
@@ -41,7 +42,7 @@ export function DiscoverButton({ label, href, external = false, className }: Dis
   }
 
   return (
-    <Link className={cn("obsidian-discover-button", className)} href={href}>
+    <Link className={cn("obsidian-discover-button", className)} href={href} onClick={(e) => scrollInPage(e, href)}>
       {face}
     </Link>
   );
