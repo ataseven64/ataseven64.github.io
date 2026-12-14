@@ -13,7 +13,7 @@ stats strip, About text, Contact text, footer. One file.
 ## 2. Files to replace: `public/`
 - `public/burak-headshot.jpg`: your profile photo (portrait, 4:5). If you swap it, give the new file a new name and update `headshot` in `content/site.ts`, so browsers don't keep showing the old one.
 - `public/resume.pdf`: your résumé
-- `app/icon.svg`, `app/icon.png`, `app/apple-icon.png`: browser tab icon
+- `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`: browser tab icon (BA monogram)
 - `public/work/*`: images used on project pages
 - `public/life/*`: photos in the "Off the clock" section; titles, captions and crop (`focus`) are in `site.life` in `content/site.ts`
 
@@ -29,7 +29,7 @@ stats strip, About text, Contact text, footer. One file.
 
 The hero's dot animation (`components/ui/data-to-chart.tsx`) reads these
 tokens automatically. Hardcoded colors remain only in
-`app/opengraph-image.tsx` (link-preview image), `app/icon.svg`, and the
+`app/og.png/route.tsx` (link-preview image) and the
 animated chart colors in `components/ExpandableCard.tsx` and
 `components/charts/DepartureWindow.tsx`.
 
