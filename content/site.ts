@@ -40,7 +40,7 @@ export const site = {
     flipWords: ["use", "trust", "act on"],
     ending: ".",
     subtitle:
-      "Business analytics graduate and founder of SEOM. I analyze large datasets and build AI tools that keep a human in charge of every decision.",
+      "Business analytics graduate and founder of SEOM. I\u00A0analyze large datasets and build AI tools that keep a human in charge of every decision.",
     primaryButton: "See the work",
   },
 
