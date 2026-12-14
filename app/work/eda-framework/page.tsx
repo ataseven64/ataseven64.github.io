@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { site } from "@/content/site";
+import CaseStudyLayout, { Section, BodyText, BulletList } from "@/components/CaseStudyLayout";
+
+export const metadata: Metadata = {
+  title: "EDA Framework · " + site.name,
+  description:
+    "AI-assisted exploratory data analysis with a browser UI and a Claude Code MCP server. Claude proposes cleaning steps; you approve each one.",
+};
+
+export default function EdaFramework() {
+  return (
+    <CaseStudyLayout
+      title="EDA Framework"
+      oneliner="AI-assisted exploratory data analysis. Upload a CSV or Excel file, Claude profiles every column and proposes cleaning steps with its reasoning, you approve or reject each one, then export the cleaned dataset."
+      badge="Open source · BU Questrom AI Hackathon 2026"
+      stats={[
+        { value: "8", label: "MCP tools" },
+        { value: "5", label: "Steps, upload to export" },
+        { value: "100%", label: "Changes approved by a person" },
+        { value: "2", label: "Ways to use it: browser or Claude Code" },
+      ]}
+      tech={["Python", "FastAPI", "pandas", "scikit-learn", "statsmodels", "Claude API", "MCP"]}
+      github="https://github.com/ataseven64/eda-framework"
+    >
+      <Section title="Where it started">
+        <BodyText>
+          Rahul Pujari and I built the first version at the BU Questrom AI
+          Hackathon 2026, under the name Business AIlyst. The pitch: business
+          analysts don&apos;t have a data team, and existing tools describe
+          data but don&apos;t clean it, model it or deliver a report. Our
+          answer was a guided workflow from raw CSV to a finished report:
+          profile, clean, explore, engineer features, pick an analysis
+          strategy, train real models, and export a dashboard and Excel
+          report, with the user approving every transformation.
+        </BodyText>
+      </Section>
+
+      <Section title="Why">
+        <BodyText>
+          Cleaning data is where most analysis time goes, and it&apos;s easy to
+          let an AI &quot;just fix it&quot; without knowing what changed. I
+          wanted the speed of AI suggestions with a person deciding every
+          change and a full record of what was done.
+        </BodyText>
+      </Section>
+
+      <Section title="How it works">
+        <BulletList
+          items={[
+            "Overview: shape, missing values, memory, duplicate rows and a data preview.",
+            "Columns: type, missing values, mean, spread, skew, outliers and top values for every column.",
+            "Proposals: Claude reasons about the data and returns prioritized transformations, each with an explanation.",
+            "Approve or reject each proposal, or apply everything pending in one click.",
+            "History: a full transformation log, and export to CSV or Excel.",
+          ]}
+        />
+      </Section>
+
+      <Section title="Inside Claude Code">
+        <BodyText>
+          The same engine runs as an MCP server, so you can work with a dataset
+          from a Claude conversation: load it, profile it, generate proposals,
+          apply the ones you choose, and export. There are eight tools, including{" "}
+          <code>profile_dataset</code>, <code>generate_proposals</code> and{" "}
+          <code>apply_proposal</code>.
+        </BodyText>
+      </Section>
+    </CaseStudyLayout>
+  );
+}

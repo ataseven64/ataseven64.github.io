@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import {
+  Bricolage_Grotesque,
+  Source_Serif_4,
+  IBM_Plex_Mono,
+} from "next/font/google";
+import "./globals.css";
+import { site } from "@/content/site";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+  axes: ["opsz", "wdth"],
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif",
+  display: "swap",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-plex-mono",
+  display: "swap",
+  weight: ["400", "500"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: `${site.name} · ${site.role}`,
+  description: site.description,
+  openGraph: {
+    title: `${site.name} · ${site.role}`,
+    description: site.description,
+    type: "website",
+    locale: "en_US",
+    url: site.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} · ${site.role}`,
+    description: site.shortDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${sourceSerif.variable} ${plexMono.variable}`}
+    >
+      <body>
+        {children}
+      </body>
+    </html>
+  );
+}

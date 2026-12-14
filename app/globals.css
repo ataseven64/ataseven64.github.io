@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ─────────────────────────────────────
+   Lavender Dusk. Plum-ink ground, lavender-tinted paper text.
+   Two accents that mean something:
+     --support = baseline / control / context
+     --accent  = effect / lift / result / the thing to look at
+   ──────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  --ground:      #0E1517;
+  --ground-2:    #152124;
+  --ground-3:    #1C2C30;
+  --paper:       #EEF4F2;
+  --paper-dim:   #A9BBB7;
+  --paper-faint: #7E928E;
+  --rule:        rgba(238, 244, 242, 0.08);
+  --rule-strong: rgba(238, 244, 242, 0.18);
+  --support:     #FBBF24;
+  --support-dim: rgba(251, 191, 36, 0.30);
+  --accent:      #5EEAD4;
+  --accent-dim:  rgba(94, 234, 212, 0.22);
+  --accent-hover: #99F6E4;   /* button hover */
+  --panel-from:  #13363A;    /* project card gradient start */
+  --panel-to:    #3A2E14;    /* project card gradient end */
+  --error:       #FF8A80;
+
+  --font-display: var(--font-bricolage);
+  --font-body:    var(--font-source-serif);
+  --font-mono:    var(--font-plex-mono);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-ground:     var(--ground);
+  --color-ground-2:   var(--ground-2);
+  --color-paper:      var(--paper);
+  --color-paper-dim:  var(--paper-dim);
+  --color-support:       var(--support);
+  --color-accent:      var(--accent);
+
+  --font-sans:    var(--font-source-serif);
+  --font-display: var(--font-bricolage);
+  --font-mono:    var(--font-plex-mono);
+}
+
+/* ─── Base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--ground);
+}
+
+body {
+  background-color: var(--ground);
+  color: var(--paper);
+  font-family: var(--font-body), Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--ground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--support);
+  outline-offset: 3px;
+}
+
+/* Paper grain: very light so the navy reads as material, not screen */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  z-index: 9998;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  color: var(--paper);
+  line-height: 1.05;
+  font-variation-settings: "opsz" 96;
+}
+
+p { color: var(--paper); }
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+/* ─── Layout ─────────────────────────────────────────── */
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* ─── Type utilities ─────────────────────────────────── */
+.display {
+  font-family: var(--font-display), sans-serif;
+  font-variation-settings: "opsz" 96, "wdth" 92;
+  letter-spacing: -0.025em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose {
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--paper);
+  font-variation-settings: "opsz" 18;
+}
+.prose em { font-style: italic; }
+.prose strong { font-weight: 600; color: var(--paper); }
+
+/* ─── Buttons ────────────────────────────────────────── */
+.btn-accent,
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 220ms var(--ease-out),
+              color 220ms var(--ease-out),
+              border-color 220ms var(--ease-out),
+              transform 220ms var(--ease-out),
+              box-shadow 220ms var(--ease-out);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--ground);
+  border-color: var(--accent);
+}
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -8px var(--accent-dim), 0 0 0 1px var(--accent);
+}
+
+.btn-line {
+  background-color: transparent;
+  color: var(--paper);
+  border-color: var(--rule-strong);
+}
+.btn-line:hover {
+  border-color: var(--paper);
+  transform: translateY(-1px);
+}
+
+/* Rounded outline button that sits beside the discover-button */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 58px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background-color: transparent;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--paper);
+  transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+.btn-pill:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-dim);
+}
+
+/* ─── Pills ──────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--paper-dim);
+  border: 1px solid var(--rule);
+  background-color: color-mix(in srgb, var(--paper) 2.5%, transparent);
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+}
+
+/* ─── Links ──────────────────────────────────────────── */
+.link-draw {
+  position: relative;
+  transition: color 200ms var(--ease-out);
+}
+.link-draw::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-out);
+}
+.link-draw:hover { color: var(--paper); }
+.link-draw:hover::after { transform: scaleX(1); }
+
+/* ─── Section rhythm ─────────────────────────────────── */
+.section {
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ─── Status dot ─────────────────────────────────────── */
+.dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-dim);
+  animation: dot-pulse 2.2s ease-out infinite;
+}
+@keyframes dot-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  70%  { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+/* ─── Form fields ────────────────────────────────────── */
+.field {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--ground-2);
+  color: var(--paper);
+  font-family: var(--font-body), serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 200ms var(--ease-out), background-color 200ms;
+}
+.field::placeholder { color: var(--paper-faint); }
+.field:focus {
+  border-color: var(--support);
+  background-color: var(--ground-3);
+}
+
+/* ─── Reduced motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
