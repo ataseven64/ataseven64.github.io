@@ -5,6 +5,7 @@ import CaseStudyLayout, {
   BodyText,
   BulletList,
 } from "@/components/CaseStudyLayout";
+import DriveVideo, { driveViewUrl } from "@/components/DriveVideo";
 
 export const metadata: Metadata = projectMetadata(
   "chart-champ",
@@ -14,14 +15,15 @@ export const metadata: Metadata = projectMetadata(
 
 const REPO = "https://github.com/MikaIsmayilov/Chart_Champ_Datathon";
 const SLIDES = `${REPO}/blob/main/Chart_Champ_Slides_Team2.pdf`;
-const VIDEO = "https://drive.google.com/file/d/1hB7vmTw8zwyP0oLOC8WcBmsqp2NOdGDN/view"; // public Google Drive copy of the Safe Flight demo
+const VIDEO_ID = "1hB7vmTw8zwyP0oLOC8WcBmsqp2NOdGDN"; // public Google Drive copy of the Safe Flight demo
+const VIDEO = driveViewUrl(VIDEO_ID);
 
 export default function ChartChamp() {
   return (
     <CaseStudyLayout
       title="Chart Champ Datathon: Cutting Flight Disruption"
       oneliner="A data-driven travel policy for a national corporate travel program, plus Safe Flight, a demo that scores every flight option in a search by disruption risk."
-      badge="Datathon finalist · presented in the live final"
+      badge="BU Questrom Chart Champ Datathon · Team 2"
       stats={[
         { value: "6,398,056", label: "Flights analyzed" },
         { value: "9.74%", label: "Overall disruption" },
@@ -40,6 +42,14 @@ export default function ChartChamp() {
       demo={VIDEO}
       demoLabel="Demo video"
     >
+      <Section title="Watch the demo">
+        <BodyText>
+          Safe Flight, our 2:42 demo from the datathon: the model inside a
+          booking search, scoring every flight option by disruption risk.
+        </BodyText>
+        <DriveVideo fileId={VIDEO_ID} title="Safe Flight demo video" caption="Safe Flight demo · 2:42" />
+      </Section>
+
       <Section title="The brief">
         <BodyText>
           At Boston University Questrom&apos;s Chart Champ Datathon (BA891), my
@@ -113,7 +123,7 @@ export default function ChartChamp() {
 
       <Section title="Result and materials">
         <BodyText>
-          Team 2 presented in the live final on November 7, 2026. The full
+          Team 2 presented on November 7, 2026. The full
           deck is in the{" "}
           <a href={SLIDES} target="_blank" rel="noopener noreferrer" className="link-draw" style={{ color: "var(--accent)" }}>
             slides PDF ↗

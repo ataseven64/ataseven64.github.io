@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Reveal from "@/components/Reveal";
+import DriveVideo from "@/components/DriveVideo";
 import { Timeline } from "@/components/ui/timeline";
 
 const education = [
@@ -28,9 +29,10 @@ const education = [
   },
 ];
 
-// Side projects, newest first. href: a case-study page (starts with "/")
+// Side projects, newest first. videoId: a public Google Drive video to play
+// inside the entry. href: a case-study page (starts with "/")
 // or an outside link.
-const projects = [
+const projects: { name: string; status: string; text: string; tech: string; href?: string; videoId?: string }[] = [
   {
     name: "SEOM",
     status: "Live",
@@ -53,17 +55,11 @@ const projects = [
   },
   {
     name: "Chart Champ Datathon",
-    status: "Finalist · live final",
-    text: "Travel-policy case on 6.4M flights: early departures disrupt at 4.94% vs 14.48% for late ones, plus Safe Flight, a model that scores each flight option by disruption risk.",
+    status: "Datathon · Nov 2026",
+    text: "Travel-policy case on 6.4M flights: early departures disrupt at 4.94% vs 14.48% for late ones, plus Safe Flight, a model that scores each flight option by disruption risk. Watch our 2:42 demo video below.",
     tech: "Python · scikit-learn · gradient boosting",
     href: "/work/chart-champ",
-  },
-  {
-    name: "Safe Flight demo video",
-    status: "Chart Champ final",
-    text: "A 2:43 comic-style product video for our datathon demo, built from 93 images, video clips and voice takes with AI animation.",
-    tech: "Seedance · AI voice · CapCut",
-    href: "https://drive.google.com/file/d/1hB7vmTw8zwyP0oLOC8WcBmsqp2NOdGDN/view",
+    videoId: "1hB7vmTw8zwyP0oLOC8WcBmsqp2NOdGDN",
   },
   {
     name: "EDA Framework (Business AIlyst)",
@@ -84,7 +80,7 @@ const projects = [
 const competitions = [
   {
     name: "Chart Champ Datathon",
-    result: "Finalist · presented in the live final",
+    result: "Travel-policy case and the Safe Flight demo",
     org: "BU Questrom (BA891) · Team 2 with Mika Ismayilli and Steven Marathias",
     date: "Nov 2026",
     href: "/work/chart-champ",
@@ -356,6 +352,9 @@ export default function ResumeBlock() {
                         </span>
                         <span className="pill">{p.tech}</span>
                       </div>
+                      {p.videoId && (
+                        <DriveVideo fileId={p.videoId} title={`${p.name} demo video`} caption="Safe Flight demo · 2:42" />
+                      )}
                     </div>
                   );
                 })}

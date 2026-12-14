@@ -101,8 +101,8 @@ const studies: Study[] = [
   {
     slug: "chart-champ",
     title: "Chart Champ Datathon",
-    status: { label: "Datathon finalist", kind: "team" },
-    role: "Team of three · live final",
+    status: { label: "Datathon", kind: "team" },
+    role: "Team of three · Nov 2026",
     oneliner:
       "A consulting case for a national corporate travel program: 6.4M flights of 2025 BTS data, NOAA weather for 327 airports, and DB1B fares, turned into travel-policy recommendations and Safe Flight, a demo that scores each flight option by disruption risk.",
     finding: "Matched early vs late departures: 4.94% vs 14.48% disrupted · AUC 0.751 on reserved dates",
