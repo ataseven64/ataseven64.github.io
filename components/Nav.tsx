@@ -108,7 +108,7 @@ function useActiveSection() {
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [touch, setTouch] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const hidden = false;
   const active = useActiveSection();
 
   useEffect(() => {
@@ -119,26 +119,14 @@ export default function Nav() {
     return () => query.removeEventListener("change", onChange);
   }, []);
 
-  // On touch screens the dock slides away while scrolling down and returns
-  // on scroll-up, so it never sits on top of what someone is reading.
+  // The dock stays visible at all times, on phones too, so the menu is
+  // always one tap away. This effect only tracks scrolling for the name pill.
   useEffect(() => {
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      if (touch) {
-        const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
-        if (y > lastY + 6 && y > 160 && !nearBottom) setHidden(true);
-        else if (y < lastY - 6 || nearBottom) setHidden(false);
-      } else {
-        setHidden(false);
-      }
-      lastY = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [touch]);
+  }, []);
 
   return (
     <>
