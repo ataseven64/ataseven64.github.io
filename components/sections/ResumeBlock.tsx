@@ -172,7 +172,7 @@ const summary: { key: string; when: string; title: string; org: string; kind: Ki
   { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · graduated 2024", kind: "School" },
   { key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Club Activity" },
   { key: "flo", when: "2023", title: "Data Analyst Intern", org: "FLO Retailing · demand forecasting on 10M+ rows", kind: "Work" },
-  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · graduated 2026 · GPA 3.8", kind: "School" },
+  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · GPA 3.8 · graduated 2026", kind: "School" },
   { key: "seom", when: "2026 – now", title: "Founder & Product Manager", org: "SEOM · SEO automation platform, live in production", kind: "Side Project", current: true },
 ];
 
