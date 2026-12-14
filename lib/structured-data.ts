@@ -44,3 +44,33 @@ export function personJsonLd() {
     ],
   };
 }
+
+// Schema.org data for a project page: what the project is, who made it, and
+// where it sits in the site (breadcrumbs shown in Google results).
+export function projectJsonLd(slug: string, title: string, description: string) {
+  const url = `${site.url}/work/${slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#project`,
+        name: title,
+        description,
+        url,
+        image: `${site.url}/og.png`,
+        inLanguage: "en-US",
+        author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: `${site.url}/` },
+        isPartOf: { "@type": "WebSite", "@id": `${site.url}/#website`, url: `${site.url}/`, name: site.name },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
+          { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+      },
+    ],
+  };
+}

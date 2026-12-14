@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import { projectMetadata } from "@/lib/meta";
+import { projectJsonLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd";
 import CaseStudyLayout, { Section, BodyText, BulletList } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = projectMetadata(
-  "seom",
-  "SEOM",
-  "An SEO automation platform that turns audits into ready-to-apply fixes, with a 34-check scoring engine and human approval for anything that touches content.",
-);
+const PAGE = {
+  slug: "seom",
+  title: "SEOM",
+  description:
+    "An SEO automation platform that turns audits into ready-to-apply fixes, with a 34-check scoring engine and human approval for anything that touches content.",
+};
+
+export const metadata: Metadata = projectMetadata(PAGE.slug, PAGE.title, PAGE.description);
 
 export default function Seom() {
   return (
+    <>
+    <JsonLd data={projectJsonLd(PAGE.slug, PAGE.title, PAGE.description)} />
     <CaseStudyLayout
       title="SEOM"
       oneliner="Honest SEO audits that fix what they find, and prove the change. SEOM crawls a website, judges it check by check, writes the actual fixes, and shows the score improvement on re-audit."
@@ -80,5 +87,6 @@ export default function Seom() {
         </BodyText>
       </Section>
     </CaseStudyLayout>
+    </>
   );
 }

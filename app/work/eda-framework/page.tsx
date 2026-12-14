@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import { projectMetadata } from "@/lib/meta";
+import { projectJsonLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd";
 import CaseStudyLayout, { Section, BodyText, BulletList } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = projectMetadata(
-  "eda-framework",
-  "EDA Framework",
-  "AI-assisted exploratory data analysis with a browser UI and a Claude Code MCP server. Claude proposes cleaning steps; you approve each one.",
-);
+const PAGE = {
+  slug: "eda-framework",
+  title: "EDA Framework",
+  description:
+    "AI-assisted exploratory data analysis with a browser UI and a Claude Code MCP server. Claude proposes cleaning steps; you approve each one.",
+};
+
+export const metadata: Metadata = projectMetadata(PAGE.slug, PAGE.title, PAGE.description);
 
 export default function EdaFramework() {
   return (
+    <>
+    <JsonLd data={projectJsonLd(PAGE.slug, PAGE.title, PAGE.description)} />
     <CaseStudyLayout
       title="EDA Framework"
       oneliner="AI-assisted exploratory data analysis. Upload a CSV or Excel file, Claude profiles every column and proposes cleaning steps with its reasoning, you approve or reject each one, then export the cleaned dataset."
@@ -67,5 +74,6 @@ export default function EdaFramework() {
         </BodyText>
       </Section>
     </CaseStudyLayout>
+    </>
   );
 }

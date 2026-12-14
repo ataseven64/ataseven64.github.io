@@ -1,0 +1,24 @@
+# Burak Ataseven
+
+> Business analytics graduate (M.S., Boston University Questrom School of Business, Dec 2026) and founder of SEOM, an SEO automation platform. Builds data products, analyzes large datasets, and ships AI tools that keep a human in charge of every decision. Based in Boston, MA. Open to analytics, data science and AI product roles.
+
+## Projects
+
+- [SEOM](https://burakataseven.com/work/seom/): SEO automation platform that turns site audits into ready-to-apply fixes; 34-check scoring engine with 95.8% agreement with Google Lighthouse.
+- [Job Agent](https://burakataseven.com/work/job-agent/): Local-first job-search agent that scrapes real postings, scores fit against a résumé, flags visa sponsorship, and prepares applications.
+- [FairGame](https://burakataseven.com/work/fairgame/): PySpark study of referee decisions across 14 European football leagues on Google Cloud Dataproc.
+- [Chart Champ Datathon](https://burakataseven.com/work/chart-champ/): Travel-policy case on 6.4M US flights, plus Safe Flight, a model that scores flight options by disruption risk.
+- [EDA Framework](https://burakataseven.com/work/eda-framework/): AI-assisted exploratory data analysis with human approval of every transformation; built at the BU Questrom AI Hackathon 2026.
+
+## About
+
+- Education: M.S. Business Analytics, Boston University (2026); B.S. Economics and Management (double major), Minor in Business Analytics, Sabancı University (2024).
+- Experience: Founder & Product Manager, SEOM; Data Analyst Intern, FLO Retailing; Co-President, Sabancı University Sports Club.
+- Skills: Python, SQL (BigQuery), PySpark, scikit-learn, Power BI, Tableau, AI agent orchestration, LLM evaluation.
+
+## Links
+
+- Website: https://burakataseven.com
+- Résumé (PDF): https://burakataseven.com/Burak-Ataseven-Resume.pdf
+- GitHub: https://github.com/ataseven64
+- LinkedIn: https://www.linkedin.com/in/burak-ataseven

@@ -45,3 +45,25 @@ animated chart colors in `components/ExpandableCard.tsx` and
 - **Résumé section:** `education`, `certifications`, `experience`, `skills`,
   `summary` lists at the top of `components/sections/ResumeBlock.tsx`.
 - **Link preview image text:** `app/opengraph-image.tsx`.
+
+## 5. Search engines (SEO)
+Everything below is generated or served automatically on every deploy.
+
+| File / feature | Where it lives | What it does |
+|---|---|---|
+| `/sitemap.xml` | `app/sitemap.ts` | Lists every page (and your photos) for Google. **Add new project slugs here.** |
+| `/robots.txt` | `public/robots.txt` | Lets all crawlers in and points them to the sitemap |
+| `/manifest.webmanifest` | `app/manifest.ts` | App name, icons, theme color |
+| `/llms.txt` | `public/llms.txt` | Plain-text summary for AI search (ChatGPT, Perplexity, Google AI). Update when projects change. |
+| `/humans.txt` | `public/humans.txt` | Credits |
+| `/.well-known/security.txt` | `public/.well-known/` | Security contact (renew the `Expires` date yearly) |
+| `/og.png` | `app/og.png/route.tsx` | Link-preview image |
+| `/404.html` | `app/not-found.tsx` | Friendly page for broken links |
+| IndexNow key | `public/37a5774356417797c931ecb6ae2f510d.txt` | Lets you ping Bing/Yandex when pages change |
+| Person + Website data | `lib/structured-data.ts` (home) | Tells Google this site is the official page of Burak Ataseven |
+| Project + breadcrumb data | `lib/structured-data.ts` (each `/work/*` page) | Shows "Burak Ataseven › Work › Project" in results |
+| Titles, descriptions, canonical URLs, share previews | `app/layout.tsx`, `lib/meta.ts` | Per-page search and share metadata |
+
+**Google Search Console** is set up for `burakataseven.com` (verified by a TXT record in Cloudflare; don't delete it). After big changes, use *URL inspection → Request indexing*.
+
+**When you add a project page:** create `app/work/<slug>/page.tsx` (copy an existing one, keep its `PAGE` block), then add the slug to `app/sitemap.ts` and a line to `public/llms.txt`.

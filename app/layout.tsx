@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Bricolage_Grotesque,
   Source_Serif_4,
@@ -57,6 +57,12 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+// Tints the browser bar on phones to match the page background.
+export const viewport: Viewport = {
+  themeColor: "#0E1517",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({

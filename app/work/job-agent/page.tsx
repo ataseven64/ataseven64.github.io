@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import { projectMetadata } from "@/lib/meta";
+import { projectJsonLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd";
 import CaseStudyLayout, { Section, BodyText, BulletList } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = projectMetadata(
-  "job-agent",
-  "Job Agent",
-  "A local-first job-search agent: scrapes real postings, scores fit against my résumé, flags sponsorship stance and legitimacy, and prepares applications. I always click Submit.",
-);
+const PAGE = {
+  slug: "job-agent",
+  title: "Job Agent",
+  description:
+    "A local-first job-search agent: scrapes real postings, scores fit against my résumé, flags sponsorship stance and legitimacy, and prepares applications. I always click Submit.",
+};
+
+export const metadata: Metadata = projectMetadata(PAGE.slug, PAGE.title, PAGE.description);
 
 export default function JobAgent() {
   return (
+    <>
+    <JsonLd data={projectJsonLd(PAGE.slug, PAGE.title, PAGE.description)} />
     <CaseStudyLayout
       title="Job Agent"
       oneliner="A private, local-first job-search agent. It finds real postings every morning, scores each one against my résumé, flags problems, and prepares the application. A person always clicks Submit."
@@ -59,5 +66,6 @@ export default function JobAgent() {
         </BodyText>
       </Section>
     </CaseStudyLayout>
+    </>
   );
 }

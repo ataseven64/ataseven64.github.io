@@ -1,0 +1,15 @@
+/* TEAM */
+Owner: Burak Ataseven
+Site: https://burakataseven.com
+Location: Boston, MA, USA
+GitHub: https://github.com/ataseven64
+LinkedIn: https://www.linkedin.com/in/burak-ataseven
+
+/* THANKS */
+Design adapted from Mika Ismayilli's portfolio (https://github.com/MikaIsmayilov/portfolio)
+
+/* SITE */
+Standards: HTML5, CSS3, TypeScript
+Components: Next.js (static export), React, Motion
+Fonts: Bricolage Grotesque, Source Serif 4, IBM Plex Mono
+Hosting: GitHub Pages

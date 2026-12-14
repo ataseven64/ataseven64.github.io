@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { projectMetadata } from "@/lib/meta";
+import { projectJsonLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd";
 import CaseStudyLayout, {
   Section,
   BodyText,
@@ -7,11 +9,14 @@ import CaseStudyLayout, {
 } from "@/components/CaseStudyLayout";
 import DriveVideo, { driveViewUrl } from "@/components/DriveVideo";
 
-export const metadata: Metadata = projectMetadata(
-  "chart-champ",
-  "Chart Champ Datathon: Cutting Flight Disruption",
-  "A data-driven travel policy for a national corporate travel program, plus Safe Flight, a demo that scores every flight option in a search by disruption risk.",
-);
+const PAGE = {
+  slug: "chart-champ",
+  title: "Chart Champ Datathon: Cutting Flight Disruption",
+  description:
+    "A data-driven travel policy for a national corporate travel program, plus Safe Flight, a demo that scores every flight option in a search by disruption risk.",
+};
+
+export const metadata: Metadata = projectMetadata(PAGE.slug, PAGE.title, PAGE.description);
 
 const REPO = "https://github.com/MikaIsmayilov/Chart_Champ_Datathon";
 const SLIDES = `${REPO}/blob/main/Chart_Champ_Slides_Team2.pdf`;
@@ -20,6 +25,8 @@ const VIDEO = driveViewUrl(VIDEO_ID);
 
 export default function ChartChamp() {
   return (
+    <>
+    <JsonLd data={projectJsonLd(PAGE.slug, PAGE.title, PAGE.description)} />
     <CaseStudyLayout
       title="Chart Champ Datathon: Cutting Flight Disruption"
       oneliner="A data-driven travel policy for a national corporate travel program, plus Safe Flight, a demo that scores every flight option in a search by disruption risk."
@@ -136,5 +143,6 @@ export default function ChartChamp() {
         </BodyText>
       </Section>
     </CaseStudyLayout>
+    </>
   );
 }

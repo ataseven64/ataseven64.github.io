@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import { projectMetadata } from "@/lib/meta";
+import { projectJsonLd } from "@/lib/structured-data";
+import JsonLd from "@/components/JsonLd";
 import CaseStudyLayout, { Section, BodyText, BulletList, Figure } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = projectMetadata(
-  "fairgame",
-  "FairGame: Measuring Referee Decisions",
-  "Do referees favour home teams and big clubs? A PySpark study of 14 European football leagues on Google Cloud Dataproc.",
-);
+const PAGE = {
+  slug: "fairgame",
+  title: "FairGame: Measuring Referee Decisions",
+  description:
+    "Do referees favour home teams and big clubs? A PySpark study of 14 European football leagues on Google Cloud Dataproc.",
+};
+
+export const metadata: Metadata = projectMetadata(PAGE.slug, PAGE.title, PAGE.description);
 
 const REPO = "https://github.com/ataseven64/QST843-FairGame-Referee-Decisions";
 
 export default function FairGame() {
   return (
+    <>
+    <JsonLd data={projectJsonLd(PAGE.slug, PAGE.title, PAGE.description)} />
     <CaseStudyLayout
       title="FairGame: Measuring Referee Decisions"
       oneliner="Do referees favour the home side and the big clubs? We tested common fan claims with match data from 14 European top-flight leagues, 2012/13 to 2025/26, using PySpark on Google Cloud Dataproc."
@@ -83,5 +90,6 @@ export default function FairGame() {
         />
       </Section>
     </CaseStudyLayout>
+    </>
   );
 }
