@@ -137,7 +137,8 @@ export default function Hero() {
       </div>
 
       <style>{`
-        .hero-viz { width: 100vw; height: 100vw; right: -30vw; top: 4vh; opacity: 0.22; }
+        /* Phone: faint, fully on screen behind the text. Desktop overrides below. */
+        .hero-viz { width: 92vw; height: 92vw; right: 4vw; top: 4vh; opacity: 0.22; }
         .hero-flip { color: var(--accent); }
         .hero-break { display: none; }
         @media (min-width: 900px) {
