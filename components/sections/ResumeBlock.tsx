@@ -71,8 +71,8 @@ const projects: { name: string; status: string; text: string; tech: string; href
   {
     name: "EDA Framework (Business AIlyst)",
     status: "Open source",
-    text: "AI-guided path from a raw CSV to a finished report, first built at the BU Questrom AI Hackathon with Rahul Pujari.",
-    tech: "Python · FastAPI · Claude API · MCP",
+    text: "AI-guided path from a raw CSV to cleaned data and recommended supervised and unsupervised ML models, run and explained on your data. First built at the BU Questrom AI Hackathon with Rahul Pujari.",
+    tech: "Python · scikit-learn · Claude API · MCP",
     href: "/work/eda-framework",
   },
   {

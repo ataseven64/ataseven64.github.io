@@ -116,21 +116,21 @@ const studies: Study[] = [
     status: { label: "Open source", kind: "team" },
     role: "BU Questrom AI Hackathon 2026 · with Rahul Pujari",
     oneliner:
-      "AI-assisted exploratory data analysis. Upload a CSV or Excel file, Claude profiles every column and proposes cleaning steps with its reasoning, you approve or reject each one, and export the cleaned data. Also runs inside Claude Code as an MCP server.",
-    finding: "Every transformation needs a human yes · 8 MCP tools · full change log",
-    headline: { value: "8", label: "MCP tools" },
-    tech: ["Python", "FastAPI", "pandas", "Claude API", "MCP"],
+      "AI-assisted data analysis from raw file to model. Claude profiles every column and proposes cleaning steps you approve one by one, then reads the cleaned data and recommends the supervised and unsupervised ML methods worth running, runs them on your data, and explains the results.",
+    finding: "Supervised + unsupervised ML recommendations · every change needs a human yes · 8 MCP tools",
+    headline: { value: "4–6", label: "ML methods suggested" },
+    tech: ["Python", "FastAPI", "pandas", "scikit-learn", "statsmodels", "Claude API", "MCP"],
     chart: (
       <StepFlow
-        title="ONE DATASET, END TO END"
+        title="RAW FILE TO MODEL"
         steps={[
-          { label: "Upload", detail: "CSV or Excel" },
-          { label: "Profile", detail: "Nulls, types, skew, outliers per column" },
-          { label: "Propose", detail: "Claude suggests fixes with reasons" },
-          { label: "Approve or reject", detail: "Each change is your call", human: true },
-          { label: "Export", detail: "Cleaned file + transformation log" },
+          { label: "Upload & profile", detail: "Nulls, types, skew, outliers per column" },
+          { label: "Clean with your approval", detail: "Claude proposes fixes, you approve each", human: true },
+          { label: "Recommend ML", detail: "Supervised + unsupervised, ranked by value" },
+          { label: "Run & explain", detail: "Models on your data, plain-language results" },
+          { label: "Export", detail: "Clean data, charts, change log" },
         ]}
-        ariaLabel="Pipeline: upload, profile, Claude proposes fixes, you approve or reject each, export."
+        ariaLabel="Pipeline: upload and profile, clean with your approval of each fix, Claude recommends supervised and unsupervised ML methods, runs them and explains results, export."
       />
     ),
   },

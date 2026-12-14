@@ -8,7 +8,7 @@
 - [Job Agent](https://burakataseven.com/work/job-agent/): Local-first job-search agent that scrapes real postings, scores fit against a résumé, flags visa sponsorship, and prepares applications.
 - [FairGame](https://burakataseven.com/work/fairgame/): PySpark study of referee decisions across 14 European football leagues on Google Cloud Dataproc.
 - [Chart Champ Datathon](https://burakataseven.com/work/chart-champ/): Travel-policy case on 6.4M US flights, plus Safe Flight, a model that scores flight options by disruption risk.
-- [EDA Framework](https://burakataseven.com/work/eda-framework/): AI-assisted exploratory data analysis with human approval of every transformation; built at the BU Questrom AI Hackathon 2026.
+- [EDA Framework](https://burakataseven.com/work/eda-framework/): AI-assisted data analysis: cleans data with human approval of every change, then recommends supervised and unsupervised machine learning methods, runs them on the data and explains results; built at the BU Questrom AI Hackathon 2026.
 
 ## About
 

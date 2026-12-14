@@ -8,7 +8,7 @@ const PAGE = {
   slug: "eda-framework",
   title: "EDA Framework",
   description:
-    "AI-assisted exploratory data analysis with a browser UI and a Claude Code MCP server. Claude proposes cleaning steps; you approve each one.",
+    "AI-assisted data analysis: Claude cleans your data with your approval, then recommends supervised and unsupervised machine learning methods, runs them on the data and explains the results.",
 };
 
 export const metadata: Metadata = projectMetadata(PAGE.slug, PAGE.title, PAGE.description);
@@ -19,11 +19,11 @@ export default function EdaFramework() {
     <JsonLd data={projectJsonLd(PAGE.slug, PAGE.title, PAGE.description)} />
     <CaseStudyLayout
       title="EDA Framework"
-      oneliner="AI-assisted exploratory data analysis. Upload a CSV or Excel file, Claude profiles every column and proposes cleaning steps with its reasoning, you approve or reject each one, then export the cleaned dataset."
+      oneliner="AI-assisted data analysis from raw file to model. Claude profiles and cleans your data with your approval, then recommends the supervised and unsupervised machine learning methods worth running, runs them on your data, and explains what it found."
       badge="Open source · BU Questrom AI Hackathon 2026"
       stats={[
         { value: "8", label: "MCP tools" },
-        { value: "5", label: "Steps, upload to export" },
+        { value: "4–6", label: "ML methods recommended per dataset" },
         { value: "100%", label: "Changes approved by a person" },
         { value: "2", label: "Ways to use it: browser or Claude Code" },
       ]}
@@ -62,6 +62,29 @@ export default function EdaFramework() {
             "History: a full transformation log, and export to CSV or Excel.",
           ]}
         />
+      </Section>
+
+      <Section title="Beyond cleaning: ML recommendations">
+        <BodyText>
+          Once the data is clean, EDA Framework doesn&apos;t stop at charts.
+          Claude reads the dataset, works out what it&apos;s about, and
+          recommends 4–6 specific analysis methods ranked by how much value
+          they would add, each with the reason it fits this data.
+        </BodyText>
+        <BulletList
+          items={[
+            "Supervised ML: regression, classification and forecasting models, such as random forests or gradient boosting, with the target column to predict.",
+            "Unsupervised ML: clustering, PCA and anomaly detection to find segments and outliers no one labeled.",
+            "NLP and statistics when the data calls for it: sentiment and topic modeling on text columns, ANOVA, t-tests, chi-square and causal methods.",
+          ]}
+        />
+        <BodyText>
+          Pick a recommendation and it goes further: Claude writes the analysis
+          code, the app checks and runs it on your real data with scikit-learn
+          and statsmodels (retrying automatically if it fails, with a time
+          limit), returns the metrics and charts, and explains the results in
+          plain language.
+        </BodyText>
       </Section>
 
       <Section title="Inside Claude Code">
