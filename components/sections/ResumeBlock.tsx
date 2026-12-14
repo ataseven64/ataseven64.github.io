@@ -12,7 +12,7 @@ const education = [
     degree: "M.S. in Business Analytics",
     institution: "Boston University, Questrom School of Business",
     period: "Sep 2025 – Dec 2026",
-    notes: ["Graduated", "GPA 3.76", "Marketing Analytics concentration"],
+    notes: ["Graduated", "GPA 3.8", "Marketing Analytics concentration"],
   },
   {
     degree: "B.S. in Economics and B.S. in Management (double major), Minor in Business Analytics",
@@ -56,6 +56,7 @@ const projects = [
     status: "Chart Champ final",
     text: "A 2:43 comic-style product video for our datathon demo, built from 93 images, video clips and voice takes with AI animation.",
     tech: "Seedance · AI voice · CapCut",
+    href: "https://drive.google.com/file/d/1hB7vmTw8zwyP0oLOC8WcBmsqp2NOdGDN/view",
   },
   {
     name: "EDA Framework (Business AIlyst)",
@@ -157,7 +158,7 @@ type Kind = "Work" | "School" | "Side Project" | "Competition";
 
 const summary: { key: string; when: string; title: string; org: string; kind: Kind; current?: boolean }[] = [
   { key: "seom", when: "2026 – now", title: "Founder & Product Manager", org: "SEOM · SEO automation platform, live in production", kind: "Side Project", current: true },
-  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · graduated 2026 · GPA 3.76", kind: "School" },
+  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · graduated 2026 · GPA 3.8", kind: "School" },
   { key: "flo", when: "2023", title: "Data Analyst Intern", org: "FLO Retailing · demand forecasting on 10M+ rows", kind: "Work" },
   { key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Work" },
   { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · graduated 2024", kind: "School" },

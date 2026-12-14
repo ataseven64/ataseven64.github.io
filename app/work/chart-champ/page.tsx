@@ -14,7 +14,7 @@ export const metadata: Metadata = projectMetadata(
 
 const REPO = "https://github.com/MikaIsmayilov/Chart_Champ_Datathon";
 const SLIDES = `${REPO}/blob/main/Chart_Champ_Slides_Team2.pdf`;
-const VIDEO = `${REPO}/blob/main/Safe_Flight_Demo_Video.mov`;
+const VIDEO = "https://drive.google.com/file/d/1hB7vmTw8zwyP0oLOC8WcBmsqp2NOdGDN/view"; // public Google Drive copy of the Safe Flight demo
 
 export default function ChartChamp() {
   return (
