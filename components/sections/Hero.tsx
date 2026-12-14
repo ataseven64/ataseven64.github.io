@@ -36,9 +36,10 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scrim so the type stays readable over the chart on small screens */}
+      {/* Phones only: darkening so the text stays readable over the faint chart */}
       <div
         aria-hidden="true"
+        className="hero-scrim"
         style={{
           position: "absolute",
           inset: 0,
@@ -144,6 +145,8 @@ export default function Hero() {
         @media (min-width: 900px) {
           .hero-viz { width: min(42vw, 600px); height: min(42vw, 600px); right: 3vw; top: 50%; translate: 0 -50%; opacity: 1; }
           .hero-break { display: inline; }
+          /* Desktop: the chart sits beside the text, so no darkening layer is needed. */
+          .hero-scrim { display: none; }
         }
       `}</style>
     </section>
