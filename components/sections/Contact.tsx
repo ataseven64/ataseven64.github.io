@@ -91,7 +91,7 @@ export default function Contact() {
                 display: "inline-grid",
                 position: "relative",
                 textAlign: "left",
-                marginLeft: "0.12em",
+                marginLeft: "0.25em",
                 paddingRight: "0.08em",
               }}
             >
