@@ -13,9 +13,10 @@ export interface DiscoverButtonProps {
   href: string;
   external?: boolean;
   className?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export function DiscoverButton({ label, href, external = false, className }: DiscoverButtonProps) {
+export function DiscoverButton({ label, href, external = false, className, onClick }: DiscoverButtonProps) {
   const Icon = external ? ArrowUpRight : ArrowRight;
   const face = (
     <>
@@ -35,6 +36,7 @@ export function DiscoverButton({ label, href, external = false, className }: Dis
         href={href}
         target={isWeb ? "_blank" : undefined}
         rel={isWeb ? "noopener noreferrer" : undefined}
+        onClick={onClick}
       >
         {face}
       </a>
