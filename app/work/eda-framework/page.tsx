@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { projectMetadata } from "@/lib/meta";
 import CaseStudyLayout, { Section, BodyText, BulletList } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
-  title: "EDA Framework · " + site.name,
-  description:
-    "AI-assisted exploratory data analysis with a browser UI and a Claude Code MCP server. Claude proposes cleaning steps; you approve each one.",
-};
+export const metadata: Metadata = projectMetadata(
+  "eda-framework",
+  "EDA Framework",
+  "AI-assisted exploratory data analysis with a browser UI and a Claude Code MCP server. Claude proposes cleaning steps; you approve each one.",
+);
 
 export default function EdaFramework() {
   return (

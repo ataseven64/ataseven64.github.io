@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { projectMetadata } from "@/lib/meta";
 import CaseStudyLayout, { Section, BodyText, BulletList } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
-  title: "SEOM · " + site.name,
-  description:
-    "An SEO automation platform that turns audits into ready-to-apply fixes, with a 34-check scoring engine and human approval for anything that touches content.",
-};
+export const metadata: Metadata = projectMetadata(
+  "seom",
+  "SEOM",
+  "An SEO automation platform that turns audits into ready-to-apply fixes, with a 34-check scoring engine and human approval for anything that touches content.",
+);
 
 export default function Seom() {
   return (

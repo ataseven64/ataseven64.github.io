@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { projectMetadata } from "@/lib/meta";
 import CaseStudyLayout, { Section, BodyText, BulletList, Figure } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
-  title: "FairGame: Measuring Referee Decisions · " + site.name,
-  description:
-    "Do referees favour home teams and big clubs? A PySpark study of 14 European football leagues on Google Cloud Dataproc.",
-};
+export const metadata: Metadata = projectMetadata(
+  "fairgame",
+  "FairGame: Measuring Referee Decisions",
+  "Do referees favour home teams and big clubs? A PySpark study of 14 European football leagues on Google Cloud Dataproc.",
+);
 
 const REPO = "https://github.com/ataseven64/QST843-FairGame-Referee-Decisions";
 

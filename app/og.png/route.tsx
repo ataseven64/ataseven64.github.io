@@ -6,13 +6,12 @@ import { join } from "node:path";
 // Generated once at build time (the site is a static export for GitHub Pages).
 export const dynamic = "force-static";
 
-export const alt = `${site.name} · ${site.role}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
+// Served as /og.png: the link-preview image for LinkedIn, iMessage, Slack, etc.
 // Mirrors the hero: same headline, type and orb. The orb is a pre-rendered
 // PNG because the OG renderer can't draw conic gradients, masks or blur.
-export default async function OGImage() {
+export async function GET() {
   const [display, mono, orb] = await Promise.all([
     readFile(join(process.cwd(), "assets/BricolageGrotesque-ExtraBold-SemiCondensed.ttf")),
     readFile(join(process.cwd(), "assets/IBMPlexMono-Medium.ttf")),

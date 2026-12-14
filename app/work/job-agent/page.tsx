@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { projectMetadata } from "@/lib/meta";
 import CaseStudyLayout, { Section, BodyText, BulletList } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
-  title: "Job Agent · " + site.name,
-  description:
-    "A local-first job-search agent: scrapes real postings, scores fit against my résumé, flags sponsorship stance and legitimacy, and prepares applications. I always click Submit.",
-};
+export const metadata: Metadata = projectMetadata(
+  "job-agent",
+  "Job Agent",
+  "A local-first job-search agent: scrapes real postings, scores fit against my résumé, flags sponsorship stance and legitimacy, and prepares applications. I always click Submit.",
+);
 
 export default function JobAgent() {
   return (

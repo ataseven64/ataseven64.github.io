@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
+import { ogImage } from "@/lib/meta";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -33,17 +34,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: `${site.name} · ${site.role}`,
   description: site.description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: `${site.name} · ${site.role}`,
     description: site.description,
     type: "website",
     locale: "en_US",
-    url: site.url,
+    url: "/",
+    siteName: site.name,
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} · ${site.role}`,
     description: site.shortDescription,
+    images: [ogImage],
   },
   robots: {
     index: true,

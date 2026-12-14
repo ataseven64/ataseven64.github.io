@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { projectMetadata } from "@/lib/meta";
 import CaseStudyLayout, {
   Section,
   BodyText,
   BulletList,
 } from "@/components/CaseStudyLayout";
 
-export const metadata: Metadata = {
-  title: "Chart Champ Datathon: Cutting Flight Disruption · " + site.name,
-  description:
-    "A data-driven travel policy for a national corporate travel program, plus Safe Flight, a demo that scores every flight option in a search by disruption risk.",
-};
+export const metadata: Metadata = projectMetadata(
+  "chart-champ",
+  "Chart Champ Datathon: Cutting Flight Disruption",
+  "A data-driven travel policy for a national corporate travel program, plus Safe Flight, a demo that scores every flight option in a search by disruption risk.",
+);
 
 const REPO = "https://github.com/MikaIsmayilov/Chart_Champ_Datathon";
 const SLIDES = `${REPO}/blob/main/Chart_Champ_Slides_Team2.pdf`;

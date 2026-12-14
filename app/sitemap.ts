@@ -7,9 +7,9 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   return [
-    { url: base, lastModified: new Date(), priority: 1.0 },
+    { url: `${base}/`, lastModified: new Date(), priority: 1.0 },
     ...["seom", "job-agent", "fairgame", "chart-champ", "eda-framework"].map((slug) => ({
-      url: `${base}/work/${slug}`,
+      url: `${base}/work/${slug}/`,
       lastModified: new Date(),
       priority: 0.9,
     })),
