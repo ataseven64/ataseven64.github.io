@@ -22,12 +22,15 @@ type Study = {
   role: string;
   status: Status;
   chart: ReactNode;
+  // Optional link to the live product, shown next to "Read the case study".
+  live?: { href: string; label: string };
 };
 
 const studies: Study[] = [
   {
     slug: "seom",
     title: "SEOM",
+    live: { href: "https://sevenforge.tech/seom/", label: "Visit SEOM" },
     status: { label: "Live", kind: "live" },
     role: "Founder & product manager",
     oneliner:
@@ -187,14 +190,21 @@ function StudyText({ study, index }: { study: Study; index: number }) {
         <span aria-hidden="true" style={{ width: "14px", height: "1px", background: "var(--accent)", flex: "none" }} />
         {study.finding}
       </p>
-      <Link
-        href={href}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noopener noreferrer" : undefined}
-        className="btn-pill study-link"
-      >
-        Read the case study <span aria-hidden="true">{external ? "↗" : "→"}</span>
-      </Link>
+      <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+        <Link
+          href={href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          className="btn-pill study-link"
+        >
+          Read the case study <span aria-hidden="true">{external ? "↗" : "→"}</span>
+        </Link>
+        {study.live && (
+          <a href={study.live.href} target="_blank" rel="noopener noreferrer" className="btn-pill study-link">
+            {study.live.label} <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
     </div>
   );
 }
