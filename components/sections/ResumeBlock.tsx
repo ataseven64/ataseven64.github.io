@@ -22,6 +22,13 @@ const education = [
     notes: ["Double major"],
   },
   {
+    degree: "Executive Workshop Program (part-time)",
+    institution: "Young Executive Academy, Türkiye",
+    period: "Dec 2020 – May 2021",
+    notes: ["Certificate of attendance", "Marketing and Data Analysis"],
+    text: "Six months of workshops led by industry leaders on strategic decision-making, digital transformation, and sustainable business models.",
+  },
+  {
     degree: "High School Diploma",
     institution: "SAKAL High School, Uşak, Turkey",
     period: "Graduated 2018",
@@ -165,6 +172,7 @@ const summary: { key: string; when: string; title: string; org: string; kind: Ki
   { key: "flo", when: "2023", title: "Data Analyst Intern", org: "FLO Retailing · demand forecasting on 10M+ rows", kind: "Work" },
   { key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Work" },
   { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · graduated 2024", kind: "School" },
+  { key: "yea", when: "2020 – 21", title: "Young Executive Academy", org: "Part-time workshop program · certificate of attendance", kind: "School" },
   { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
 ];
 
@@ -390,6 +398,11 @@ export default function ResumeBlock() {
                     <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginBottom: "0.6rem" }}>
                       {e.institution}
                     </p>
+                    {"text" in e && e.text && (
+                      <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginBottom: "0.6rem" }}>
+                        {e.text}
+                      </p>
+                    )}
                     <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
                       <span className="pill" style={{ color: "var(--accent)", borderColor: "var(--accent-dim)" }}>
                         {e.period}
