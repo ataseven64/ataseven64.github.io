@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { Download, FileText, House, Layers, Mail, User } from "lucide-react";
+import { FileText, House, Layers, Mail, User } from "lucide-react";
 import { Dock, DockIcon } from "@/components/ui/dock";
 
 // Lucide dropped brand icons in v1; these are its last GitHub/LinkedIn
@@ -45,17 +45,16 @@ const groups: Item[][] = [
   [
     { label: "Work", href: "/#work", icon: <Layers size={20} />, section: "work" },
     { label: "About", href: "/#about", icon: <User size={20} />, section: "about" },
-    { label: "Résumé", href: "/#resume", icon: <FileText size={20} />, section: "resume" },
+    // Opens the résumé PDF in a new tab (falls back to the résumé section).
+    site.resume
+      ? { label: "Résumé", href: site.resume, icon: <FileText size={20} />, external: true }
+      : { label: "Résumé", href: "/#resume", icon: <FileText size={20} />, section: "resume" },
     { label: "Contact", href: "/#contact", icon: <Mail size={20} />, section: "contact" },
   ],
   [
     { label: "GitHub", href: site.github, icon: <GitHubIcon />, external: true },
     { label: "LinkedIn", href: site.linkedin, icon: <LinkedInIcon />, external: true },
   ],
-  // The PDF download only shows when site.resume points to a file.
-  ...(site.resume
-    ? [[{ label: "Download PDF", href: site.resume, icon: <Download size={20} />, download: true, desktopOnly: true }]]
-    : []),
 ];
 
 // Page sections in order, mapped to the dock item that owns them.
