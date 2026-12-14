@@ -64,11 +64,6 @@ export default function Contact() {
         }}
       />
       <div className="wrap" style={{ position: "relative", textAlign: "center" }}>
-        <Reveal>
-          <p className="eyebrow" style={{ marginBottom: "1.5rem" }}>
-            Contact
-          </p>
-        </Reveal>
         <Reveal delay={0.05}>
           <h2
             className="display"
