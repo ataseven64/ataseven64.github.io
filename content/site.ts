@@ -96,7 +96,7 @@ export const site = {
     // headingWords (the first one shows first and for reduced-motion visitors).
     headingStart: "Let's",
     headingHighlight: "build",
-    headingWords: ["build", "create", "design", "launch", "shape"],
+    headingWords: ["build", "create", "analyze", "launch", "shape", "achieve", "deal"],
     headingEnd: "something.",
     text: "I'm looking for analytics, data science, and AI product roles. Open to a conversation, even if you're just exploring.",
   },
