@@ -115,7 +115,12 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={0.1}>
           <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", justifyContent: "center", marginBottom: "4.5rem" }}>
-            <DiscoverButton label={site.email} href={`mailto:${site.email}`} external />
+            {/* Opens a Gmail draft (new tab) with the address already in "To". */}
+            <DiscoverButton
+              label={site.email}
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}`}
+              external
+            />
             {socialLinks.map(({ label, href }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn-pill">
                 {label} <span aria-hidden="true">↗︎</span>
