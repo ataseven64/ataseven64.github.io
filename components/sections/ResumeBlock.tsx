@@ -28,6 +28,51 @@ const education = [
   },
 ];
 
+// Side projects, newest first. href: a case-study page (starts with "/")
+// or an outside link.
+const projects = [
+  {
+    name: "SEOM",
+    status: "Live",
+    text: "SEO automation platform that turns audits into ready-to-apply fixes, with a human approving anything that touches content.",
+    tech: "TypeScript · Supabase · Cloudflare",
+    href: "/work/seom",
+  },
+  {
+    name: "DJ Transition Intelligence",
+    status: "In progress",
+    text: "Music-intelligence platform that analyzes rhythm, harmony and spectral features in DJ sets to learn how human DJs mix.",
+    tech: "Python · FastAPI · React · audio analysis",
+  },
+  {
+    name: "Job Agent",
+    status: "Private · used daily",
+    text: "Finds real postings every morning, scores them against my résumé, flags sponsorship and prepares applications. I click Submit.",
+    tech: "Python · Next.js · Claude Code",
+    href: "/work/job-agent",
+  },
+  {
+    name: "Safe Flight demo video",
+    status: "Chart Champ final",
+    text: "A 2:43 comic-style product video for our datathon demo, built from 93 images, video clips and voice takes with AI animation.",
+    tech: "Seedance · AI voice · CapCut",
+  },
+  {
+    name: "EDA Framework (Business AIlyst)",
+    status: "Open source",
+    text: "AI-guided path from a raw CSV to a finished report, first built at the BU Questrom AI Hackathon with Rahul Pujari.",
+    tech: "Python · FastAPI · Claude API · MCP",
+    href: "/work/eda-framework",
+  },
+  {
+    name: "This website",
+    status: "Live",
+    text: "Next.js portfolio with a data-to-chart hero animation, published automatically to GitHub Pages on every push.",
+    tech: "Next.js · TypeScript · GitHub Actions",
+    href: "https://github.com/ataseven64/ataseven64.github.io",
+  },
+];
+
 const competitions = [
   {
     name: "Chart Champ Datathon",
@@ -273,6 +318,40 @@ export default function ResumeBlock() {
                   </li>
                 ))}
               </ol>
+            </Drawer>
+
+            <Drawer title="Projects" count={`${projects.length} side projects`}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+                {projects.map((p) => {
+                  const external = p.href?.startsWith("http");
+                  return (
+                    <div key={p.name}>
+                      <p className="display" style={{ fontSize: "1.125rem", fontWeight: 600, letterSpacing: "-0.01em", marginBottom: "0.3rem" }}>
+                        {p.href ? (
+                          <a
+                            href={p.href}
+                            className="link-draw"
+                            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          >
+                            {p.name} <span aria-hidden="true" style={{ color: "var(--accent)" }}>{external ? "↗" : "→"}</span>
+                          </a>
+                        ) : (
+                          p.name
+                        )}
+                      </p>
+                      <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginBottom: "0.6rem" }}>
+                        {p.text}
+                      </p>
+                      <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                        <span className="pill" style={{ color: "var(--accent)", borderColor: "var(--accent-dim)" }}>
+                          {p.status}
+                        </span>
+                        <span className="pill">{p.tech}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </Drawer>
 
             <Drawer title="Skills" count={`${skillCount} tools · ${skills["Spoken languages"].length} languages`}>
