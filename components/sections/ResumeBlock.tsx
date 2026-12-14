@@ -168,7 +168,6 @@ type Kind = "Work" | "School" | "Side Project" | "Competition" | "Club Activity"
 
 const summary: { key: string; when: string; title: string; org: string; kind: Kind; current?: boolean }[] = [
   { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
-  { key: "yea", when: "2020 – 21", title: "Young Executive Academy", org: "Part-time workshop program · certificate of attendance", kind: "School" },
   { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · graduated 2024", kind: "School" },
   { key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Club Activity" },
   { key: "flo", when: "2023", title: "Data Analyst Intern", org: "FLO Retailing · demand forecasting on 10M+ rows", kind: "Work" },
