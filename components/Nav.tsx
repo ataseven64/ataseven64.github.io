@@ -45,9 +45,10 @@ const groups: Item[][] = [
   [
     { label: "Work", href: "/#work", icon: <Layers size={20} />, section: "work" },
     { label: "About", href: "/#about", icon: <User size={20} />, section: "about" },
-    // Opens the résumé PDF in a new tab (falls back to the résumé section).
+    // Opens the résumé PDF in a new tab, and still lights up while the
+    // résumé section is on screen (falls back to the section link).
     site.resume
-      ? { label: "Résumé", href: site.resume, icon: <FileText size={20} />, external: true }
+      ? { label: "Résumé", href: site.resume, icon: <FileText size={20} />, section: "resume", external: true }
       : { label: "Résumé", href: "/#resume", icon: <FileText size={20} />, section: "resume" },
     { label: "Contact", href: "/#contact", icon: <Mail size={20} />, section: "contact" },
   ],
@@ -187,6 +188,7 @@ export default function Nav() {
                     <a
                       href={item.href}
                       aria-label={item.label}
+                      aria-current={isActive ? "location" : undefined}
                       className="dock-link"
                       {...(item.download
                         ? { download: site.resumeDownloadName }
