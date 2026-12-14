@@ -171,7 +171,13 @@ function StudyText({ study, index }: { study: Study; index: number }) {
           marginBottom: "1.1rem",
         }}
       >
-        {study.title}
+        {study.live ? (
+          <a href={study.live.href} target="_blank" rel="noopener noreferrer" className="study-title-link">
+            {study.title}
+          </a>
+        ) : (
+          study.title
+        )}
       </h3>
       <p className="prose" style={{ color: "var(--paper-dim)", maxWidth: "540px", marginBottom: "1.25rem" }}>
         {study.oneliner}
