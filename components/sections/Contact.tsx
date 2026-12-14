@@ -81,8 +81,27 @@ export default function Contact() {
             }}
           >
             {site.contact.headingStart}{" "}
-            <em style={{ fontFamily: "var(--font-body)", fontWeight: 400, color: "var(--accent)", paddingRight: "0.08em" }}>
-              <FlipWords words={site.contact.headingWords} duration={2600} />
+            {/* Fixed-width slot sized to the longest word, so "Let's" never moves
+                when the word changes. The hidden copies only reserve space. */}
+            <em
+              style={{
+                fontFamily: "var(--font-body)",
+                fontWeight: 400,
+                color: "var(--accent)",
+                display: "inline-grid",
+                position: "relative",
+                textAlign: "left",
+                paddingRight: "0.08em",
+              }}
+            >
+              {site.contact.headingWords.map((w) => (
+                <span key={w} aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden", paddingRight: "0.15em" }}>
+                  {w}
+                </span>
+              ))}
+              <span style={{ position: "absolute", left: 0, top: 0, whiteSpace: "nowrap" }}>
+                <FlipWords words={site.contact.headingWords} duration={2600} />
+              </span>
             </em>
             <br />
             {site.contact.headingEnd}
