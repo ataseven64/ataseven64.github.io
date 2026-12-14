@@ -164,13 +164,13 @@ const skills = {
 
 // Oldest first, so the timeline reads as a path forward to today. One line per role or school; full detail lives in
 // the drawers below.
-type Kind = "Work" | "School" | "Side Project" | "Competition";
+type Kind = "Work" | "School" | "Side Project" | "Competition" | "Club Activity";
 
 const summary: { key: string; when: string; title: string; org: string; kind: Kind; current?: boolean }[] = [
   { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
   { key: "yea", when: "2020 – 21", title: "Young Executive Academy", org: "Part-time workshop program · certificate of attendance", kind: "School" },
   { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · graduated 2024", kind: "School" },
-  { key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Work" },
+  { key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Club Activity" },
   { key: "flo", when: "2023", title: "Data Analyst Intern", org: "FLO Retailing · demand forecasting on 10M+ rows", kind: "Work" },
   { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · graduated 2026 · GPA 3.8", kind: "School" },
   { key: "seom", when: "2026 – now", title: "Founder & Product Manager", org: "SEOM · SEO automation platform, live in production", kind: "Side Project", current: true },
@@ -226,12 +226,13 @@ function Drawer({ title, count, children }: { title: string; count: string; chil
 }
 
 // Tag colors per kind: Work teal, School amber, Side Project teal outline,
-// Competition neutral.
+// Competition neutral, Club Activity amber outline.
 const kindStyle: Record<Kind, { color: string; background: string; border: string }> = {
   Work: { color: "var(--accent)", background: "var(--accent-dim)", border: "transparent" },
   School: { color: "var(--support)", background: "var(--support-dim)", border: "transparent" },
   "Side Project": { color: "var(--accent)", background: "transparent", border: "var(--accent)" },
   Competition: { color: "var(--paper)", background: "color-mix(in srgb, var(--paper) 10%, transparent)", border: "transparent" },
+  "Club Activity": { color: "var(--support)", background: "transparent", border: "var(--support)" },
 };
 
 function Kind({ kind }: { kind: Kind }) {
