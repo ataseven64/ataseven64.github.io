@@ -52,6 +52,13 @@ const projects = [
     href: "/work/job-agent",
   },
   {
+    name: "Chart Champ Datathon",
+    status: "Finalist · live final",
+    text: "Travel-policy case on 6.4M flights: early departures disrupt at 4.94% vs 14.48% for late ones, plus Safe Flight, a model that scores each flight option by disruption risk.",
+    tech: "Python · scikit-learn · gradient boosting",
+    href: "/work/chart-champ",
+  },
+  {
     name: "Safe Flight demo video",
     status: "Chart Champ final",
     text: "A 2:43 comic-style product video for our datathon demo, built from 93 images, video clips and voice takes with AI animation.",
