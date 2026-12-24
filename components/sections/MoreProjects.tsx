@@ -7,7 +7,7 @@ import { DraggableMarquee } from "@/components/ui/draggable-marquee";
 import ExpandableCard from "@/components/ExpandableCard";
 import type { ExpandableProject } from "@/components/ExpandableCard";
 
-const tier2: ExpandableProject[] = [
+export const tier2: ExpandableProject[] = [
   {
     slug: "yelp",
     title: "Yelp Business Analysis",

@@ -66,7 +66,24 @@ const sections: [id: string, owner: string][] = [
   ["contact", "contact"],
 ];
 
-function useActiveSection() {
+// The /test draft: About comes first and there is no separate résumé section.
+const testGroups: Item[][] = [
+  [{ ...groups[0][0], href: "/test/" }],
+  ["About", "Work", "Contact"].map((label) => {
+    const item = groups[1].find((i) => i.label === label)!;
+    return { ...item, href: `/test/#${item.section}` };
+  }),
+  groups[2],
+];
+const testSections: [id: string, owner: string][] = [
+  ["hero", "hero"],
+  ["about", "about"],
+  ["work", "work"],
+  ["life", "about"],
+  ["contact", "contact"],
+];
+
+function useActiveSection(sections: [id: string, owner: string][]) {
   const pathname = usePathname();
   const [active, setActive] = useState<string | null>(null);
 
@@ -97,16 +114,18 @@ function useActiveSection() {
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [pathname]);
+  }, [pathname, sections]);
 
   return active;
 }
 
-export default function Nav() {
+export default function Nav({ draft = false }: { draft?: boolean }) {
+  const home = draft ? "/test/" : "/";
+  const dockGroups = draft ? testGroups : groups;
   const [scrolled, setScrolled] = useState(false);
   const [touch, setTouch] = useState(false);
   const hidden = false;
-  const active = useActiveSection();
+  const active = useActiveSection(draft ? testSections : sections);
 
   useEffect(() => {
     const query = window.matchMedia("(hover: none), (max-width: 639px)");
@@ -130,8 +149,8 @@ export default function Nav() {
       <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, pointerEvents: "none" }}>
         <div className="wrap" style={{ display: "flex", alignItems: "center", height: "64px" }}>
           <Link
-            href="/"
-            onClick={(e) => scrollInPage(e, "/")}
+            href={home}
+            onClick={(e) => scrollInPage(e, home)}
             className="display brand-pill"
             data-scrolled={scrolled}
             style={{
@@ -174,7 +193,7 @@ export default function Nav() {
           disableMagnification={touch}
           className="dock-bar"
         >
-          {groups.flatMap((group, g) => {
+          {dockGroups.flatMap((group, g) => {
             const items = group.filter((item) => !(touch && item.desktopOnly));
             if (!items.length) return [];
             const icons = items.map((item) => {

@@ -26,7 +26,7 @@ type Study = {
   live?: { href: string; label: string };
 };
 
-const studies: Study[] = [
+export const studies: Study[] = [
   {
     slug: "seom",
     title: "SEOM",

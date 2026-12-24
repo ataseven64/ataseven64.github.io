@@ -100,7 +100,7 @@ const competitions = [
   },
 ];
 
-const certifications: { name: string; issuer: string; date: string; text?: string; notes?: string[] }[] = [
+export const certifications: { name: string; issuer: string; date: string; text?: string; notes?: string[] }[] = [
   {
     name: "Executive Workshop Program (part-time)",
     issuer: "Young Executive Academy, Türkiye",
@@ -155,7 +155,7 @@ const experience = [
   },
 ];
 
-const skills = {
+export const skills = {
   "AI & product": ["AI agent orchestration", "LLM evaluation", "Prompt engineering", "Human-in-the-loop design", "Product strategy", "MVP roadmapping"],
   "Analytics & ML": ["Python", "SQL (BigQuery)", "PySpark", "pandas", "scikit-learn", "Random Forest", "Gradient Boosting", "Forecasting", "R"],
   "BI & tools": ["Power BI", "Tableau", "Excel & Solver", "Stata", "RStudio", "Google Cloud Dataproc", "FastAPI", "TypeScript", "Git", "Claude Code"],
@@ -164,7 +164,7 @@ const skills = {
 
 // Oldest first, so the timeline reads as a path forward to today. One line per role or school; full detail lives in
 // the drawers below.
-type Kind = "Work" | "School" | "Side Project" | "Competition" | "Club Activity";
+export type Kind = "Work" | "School" | "Side Project" | "Competition" | "Club Activity";
 
 const summary: { key: string; when: string; title: string; org: string; kind: Kind; current?: boolean }[] = [
   { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
@@ -175,11 +175,11 @@ const summary: { key: string; when: string; title: string; org: string; kind: Ki
   { key: "seom", when: "2026 – now", title: "Founder & Product Manager", org: "SEOM · SEO automation platform, live in production", kind: "Side Project", current: true },
 ];
 
-const skillCount = Object.entries(skills)
+export const skillCount = Object.entries(skills)
   .filter(([category]) => category !== "Spoken languages")
   .reduce((n, [, items]) => n + items.length, 0);
 
-function Drawer({ title, count, children }: { title: string; count: string; children: ReactNode }) {
+export function Drawer({ title, count, children }: { title: string; count: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = `drawer-${title.toLowerCase().replace(/\s+/g, "-")}`;
   return (
@@ -234,7 +234,7 @@ const kindStyle: Record<Kind, { color: string; background: string; border: strin
   "Club Activity": { color: "var(--support)", background: "transparent", border: "var(--support)" },
 };
 
-function Kind({ kind }: { kind: Kind }) {
+export function Kind({ kind }: { kind: Kind }) {
   const k = kindStyle[kind];
   return (
     <span
