@@ -4,11 +4,8 @@ import { site } from "@/content/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { ReactNode } from "react";
 import { scrollInPage } from "@/lib/in-page-scroll";
-import { motion } from "motion/react";
-import { House, Layers, Mail, User } from "lucide-react";
-import { Dock, DockIcon } from "@/components/ui/dock";
+import { motion, useReducedMotion } from "motion/react";
 
 // Lucide dropped brand icons in v1; these are its last GitHub/LinkedIn
 // outlines (ISC), kept so they match the other stroke icons.
@@ -31,37 +28,13 @@ function LinkedInIcon() {
   );
 }
 
-type Item = {
-  label: string;
-  href: string;
-  icon: ReactNode;
-  section?: string;
-  external?: boolean;
-  download?: boolean;
-  desktopOnly?: boolean;
-};
-
-const groups: Item[][] = [
-  [{ label: "Home", href: "/", icon: <House size={20} />, section: "hero", desktopOnly: true }],
-  [
-    { label: "About", href: "/#about", icon: <User size={20} />, section: "about" },
-    { label: "Work", href: "/#work", icon: <Layers size={20} />, section: "work" },
-    { label: "Contact", href: "/#contact", icon: <Mail size={20} />, section: "contact" },
-  ],
-  [
-    { label: "GitHub", href: site.github, icon: <GitHubIcon />, external: true },
-    { label: "LinkedIn", href: site.linkedin, icon: <LinkedInIcon />, external: true },
-  ],
-];
-
-// Page sections in order, mapped to the dock item that owns them.
-const sections: [id: string, owner: string][] = [
-  ["hero", "hero"],
-  ["about", "about"],
-  ["ai", "about"],
-  ["work", "work"],
-  ["life", "about"],
-  ["contact", "contact"],
+// Same names and order as the sections on the page.
+const items: { label: string; short?: string; section: string; wideOnly?: boolean }[] = [
+  { label: "About", section: "about" },
+  { label: "AI & tools", short: "AI", section: "ai" },
+  { label: "Work", section: "work" },
+  { label: "Life", section: "life", wideOnly: true },
+  { label: "Contact", section: "contact" },
 ];
 
 function useActiveSection() {
@@ -78,9 +51,9 @@ function useActiveSection() {
       raf = 0;
       const probe = window.innerHeight * 0.45;
       let current: string | null = null;
-      for (const [id, owner] of sections) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= probe) current = owner;
+      for (const { section } of items) {
+        const el = document.getElementById(section);
+        if (el && el.getBoundingClientRect().top <= probe) current = section;
       }
       setActive(current);
     };
@@ -102,19 +75,10 @@ function useActiveSection() {
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [touch, setTouch] = useState(false);
-  const hidden = false;
+  const reduceMotion = useReducedMotion();
   const active = useActiveSection();
 
-  useEffect(() => {
-    const query = window.matchMedia("(hover: none), (max-width: 639px)");
-    const onChange = () => setTouch(query.matches);
-    onChange();
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-
-  // The dock stays visible at all times, on phones too, so the menu is
+  // The bar stays visible at all times, on phones too, so the menu is
   // always one tap away. This effect only tracks scrolling for the name pill.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -155,64 +119,47 @@ export default function Nav() {
             />
             {site.name}
           </Link>
+          <div className="nav-social" data-scrolled={scrolled}>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><LinkedInIcon /></a>
+            <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><GitHubIcon /></a>
+          </div>
         </div>
       </header>
 
-      <motion.nav
-        aria-label="Primary"
-        initial={false}
-        animate={{ y: hidden ? 120 : 0, opacity: hidden ? 0 : 1 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="dock-wrap"
-      >
-        <Dock
-          iconSize={touch ? 40 : 44}
-          iconMagnification={64}
-          iconDistance={130}
-          disableMagnification={touch}
-          className="dock-bar"
-        >
-          {groups.flatMap((group, g) => {
-            const items = group.filter((item) => !(touch && item.desktopOnly));
-            if (!items.length) return [];
-            const icons = items.map((item) => {
-              const isActive = !!item.section && item.section === active;
-              const external = item.external || item.download;
-              return (
-                <DockIcon key={item.label} className="dock-icon" data-active={isActive}>
-                  {external ? (
-                    <a
-                      href={item.href}
-                      aria-label={item.label}
-                      aria-current={isActive ? "location" : undefined}
-                      className="dock-link"
-                      {...(item.download
-                        ? { download: site.resumeDownloadName }
-                        : { target: "_blank", rel: "noopener noreferrer" })}
-                    >
-                      {item.icon}
-                      <span className="dock-tip">{item.label}</span>
-                    </a>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      onClick={(e) => scrollInPage(e, item.href)}
-                      aria-label={item.label}
-                      aria-current={isActive ? "location" : undefined}
-                      className="dock-link"
-                    >
-                      {item.icon}
-                      <span className="dock-tip">{item.label}</span>
-                    </Link>
-                  )}
-                </DockIcon>
-              );
-            });
-            return g === 0 || (touch && g === 1)
-              ? icons
-              : [<span key={`sep-${g}`} aria-hidden="true" className="dock-sep" />, ...icons];
+      {/* layoutRoot: the bar is fixed, so page scrolling must not move the highlight. */}
+      <motion.nav aria-label="Primary" layoutRoot className="bar-wrap">
+        <div className="bar">
+          {items.map(({ label, short, section, wideOnly }) => {
+            const isActive = section === active;
+            const href = `/#${section}`;
+            return (
+              <Link
+                key={section}
+                href={href}
+                onClick={(e) => scrollInPage(e, href)}
+                aria-label={label}
+                aria-current={isActive ? "location" : undefined}
+                className={wideOnly ? "bar-link bar-wide" : "bar-link"}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="bar-active"
+                    aria-hidden="true"
+                    className="bar-active"
+                    transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
+                  />
+                )}
+                <span className={short ? "bar-text bar-wide" : "bar-text"}>{label}</span>
+                {short && <span className="bar-text bar-narrow">{short}</span>}
+              </Link>
+            );
           })}
-        </Dock>
+          {site.resume && (
+            <a href={site.resume} target="_blank" rel="noopener noreferrer" className="bar-link bar-resume">
+              Résumé
+            </a>
+          )}
+        </div>
       </motion.nav>
 
       <style>{`
@@ -229,7 +176,31 @@ export default function Nav() {
           backdrop-filter: blur(14px) saturate(140%);
           -webkit-backdrop-filter: blur(14px) saturate(140%);
         }
-        .dock-wrap {
+        .nav-social {
+          pointer-events: auto;
+          display: flex;
+          margin: 0 -0.6rem 0 auto;
+          border-radius: 999px;
+          border: 1px solid transparent;
+          transition: background-color 320ms ease, border-color 320ms ease;
+        }
+        .nav-social[data-scrolled="true"] {
+          background-color: color-mix(in srgb, var(--ground-2) 62%, transparent);
+          border-color: var(--rule);
+          backdrop-filter: blur(14px) saturate(140%);
+          -webkit-backdrop-filter: blur(14px) saturate(140%);
+        }
+        .nav-social a {
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          border-radius: 999px;
+          color: var(--paper-dim);
+          transition: color 200ms ease;
+        }
+        .nav-social a:hover { color: var(--accent); }
+        .bar-wrap {
           position: fixed;
           left: 0;
           right: 0;
@@ -239,72 +210,52 @@ export default function Nav() {
           justify-content: center;
           pointer-events: none;
         }
-        .dock-bar {
+        .bar {
           pointer-events: auto;
-          height: 62px;
-          padding: 8px 10px;
-          border-radius: 22px;
-          background: color-mix(in srgb, var(--ground-2) 62%, transparent);
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          padding: 6px;
+          border-radius: 999px;
+          background: color-mix(in srgb, var(--ground-2) 72%, transparent);
           border: 1px solid var(--rule-strong);
-          backdrop-filter: blur(14px) saturate(140%);
-          -webkit-backdrop-filter: blur(14px) saturate(140%);
+          backdrop-filter: blur(16px) saturate(150%);
+          -webkit-backdrop-filter: blur(16px) saturate(150%);
           box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.8);
         }
-        .dock-icon {
-          background: color-mix(in srgb, var(--paper) 6%, transparent);
-          color: var(--paper);
-          transition: background-color 200ms ease, color 200ms ease;
-        }
-        .dock-icon:hover { background: color-mix(in srgb, var(--paper) 12%, transparent); }
-        .dock-icon[data-active="true"] { color: var(--accent); background: var(--accent-dim); }
-        .dock-icon[data-active="true"]::after {
-          content: "";
-          position: absolute;
-          bottom: -7px;
-          left: 50%;
-          width: 4px;
-          height: 4px;
-          margin-left: -2px;
-          border-radius: 50%;
-          background: var(--accent);
-          box-shadow: 0 0 8px var(--accent);
-        }
-        .dock-link {
-          display: grid;
-          place-items: center;
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          color: inherit;
-        }
-        .dock-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-        .dock-tip {
-          position: absolute;
-          bottom: calc(100% + 10px);
-          left: 50%;
-          translate: -50% 4px;
+        .bar-link {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 0 1.1rem;
+          border-radius: 999px;
+          font-family: var(--font-display), sans-serif;
+          font-size: 1rem;
+          font-weight: 500;
           white-space: nowrap;
-          pointer-events: none;
-          font-family: var(--font-mono), monospace;
-          font-size: 0.8125rem;
-          letter-spacing: 0.06em;
-          padding: 0.3rem 0.6rem;
-          border-radius: 8px;
-          background: var(--paper);
-          color: var(--ground);
-          opacity: 0;
-          transition: opacity 160ms ease, translate 160ms ease;
+          color: var(--paper-dim);
+          transition: color 200ms ease;
         }
-        .dock-link:hover .dock-tip,
-        .dock-link:focus-visible .dock-tip { opacity: 1; translate: -50% 0; }
-        .dock-sep {
-          width: 1px;
-          height: 30px;
-          align-self: center;
-          margin: 0 2px;
-          background: var(--rule-strong);
+        .bar-link:hover { color: var(--paper); }
+        .bar-link[aria-current] { color: var(--accent); }
+        .bar-active {
+          position: absolute;
+          inset: 0;
+          border-radius: 999px;
+          background: var(--accent-dim);
         }
-        @media (hover: none) { .dock-tip { display: none; } }
+        .bar-text { position: relative; }
+        .bar-resume { margin-left: 4px; background: var(--paper); color: var(--ground); }
+        .bar-resume:hover { background: var(--accent); color: var(--ground); }
+        .bar-link:focus-visible, .nav-social a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .bar-narrow { display: none; }
+        @media (max-width: 639px) {
+          .bar-wide { display: none; }
+          .bar-narrow { display: inline; }
+          .bar { gap: 0; padding: 5px; }
+          .bar-link { padding: 0 clamp(0.55rem, 3vw, 0.85rem); font-size: 0.9375rem; }
+        }
       `}</style>
     </>
   );
