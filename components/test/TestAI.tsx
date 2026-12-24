@@ -55,7 +55,7 @@ export default function TestAI() {
       <div className="wrap">
         <Reveal>
           <h2 className="display t-ai-title">
-            I work hands-on with AI and data tools <span style={{ color: "var(--accent)" }}>every day.</span>
+            I build with AI and data tools <span style={{ color: "var(--accent)" }}>every day.</span>
           </h2>
           <p className="prose" style={{ color: "var(--paper-dim)", maxWidth: 620 }}>
             AI keeps changing, so I keep learning: how the tools work, how to prompt them, and how to build pipelines I can rely on.
