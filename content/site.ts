@@ -28,7 +28,7 @@ export const site = {
 
   // Files in /public
   headshot: "/burak-headshot.jpg", // replace public/burak-headshot.jpg to change your photo ("" shows your initials)
-  resume: "/Burak-Ataseven-Resume.pdf?v=2026-12-24b", // replace this file in public/ to update; set "" to hide the buttons
+  resume: "/Burak-Ataseven-Resume.pdf?v=2026-12-24c", // replace this file in public/ to update; set "" to hide the buttons
   resumeDownloadName: "Burak-Ataseven-Resume.pdf",
 
   // ── Hero (top of the page) ──
