@@ -3,7 +3,7 @@
 import { site } from "@/content/site";
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import Reveal from "@/components/Reveal";
 import DriveVideo from "@/components/DriveVideo";
 import { Timeline } from "@/components/ui/timeline";
@@ -206,20 +206,17 @@ export function Drawer({ title, count, children }: { title: string; count: strin
           +
         </motion.span>
       </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={id}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            style={{ overflow: "hidden" }}
-          >
-            <div style={{ padding: "0.5rem 0.25rem 2rem" }}>{children}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always in the page (closed = zero height and inert) so search engines can read it. */}
+      <motion.div
+        id={id}
+        inert={!open}
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        style={{ overflow: "hidden" }}
+      >
+        <div style={{ padding: "0.5rem 0.25rem 2rem" }}>{children}</div>
+      </motion.div>
     </div>
   );
 }

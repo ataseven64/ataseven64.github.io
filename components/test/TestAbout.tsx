@@ -7,7 +7,7 @@ import { Timeline } from "@/components/ui/timeline";
 import { Drawer, Kind, certifications, skillCount, skills } from "@/components/sections/ResumeBlock";
 import Expand from "./Expand";
 
-type Entry = { key: string; when: string; title: string; org: string; kind: Kind; current?: boolean; more?: string[] };
+type Entry = { key: string; when: string; title: string; org: string; kind: Kind; current?: boolean; more?: string[]; link?: { href: string; label: string } };
 
 // This timeline is the résumé: one line per step, and the detail that used to
 // sit in separate "Experience" and "Education" lists opens in place.
@@ -29,7 +29,7 @@ const path: Entry[] = [
     ],
   },
   { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · High Honors", kind: "School" },
-  { key: "seom", when: "2026 – now", title: "Built SEOM", org: "SEO automation platform, live and tested against Google Lighthouse", kind: "Side Project", current: true },
+  { key: "seom", when: "2026 – now", title: "Built SEOM", org: "SEO automation platform, live and tested against Google Lighthouse", kind: "Side Project", current: true, link: { href: "https://burakataseven.com/products/seom/", label: "Visit SEOM" } },
 ];
 
 const pills = { display: "flex", flexWrap: "wrap", gap: "0.35rem" } as const;
@@ -81,6 +81,11 @@ export default function TestAbout() {
                     <Kind kind={e.kind} />
                   </p>
                   <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginTop: "0.2rem" }}>{e.org}</p>
+                  {e.link && (
+                    <a href={e.link.href} target="_blank" rel="noopener noreferrer" className="t-more">
+                      {e.link.label} <span aria-hidden="true">↗︎</span>
+                    </a>
+                  )}
                   {e.more && (
                     <Expand id={`path-${e.key}`} className="t-more" label={(open) => <>{open ? "Less" : "More"}<span className="sr-only"> about {e.title}</span></>}>
                       <ul style={{ listStyle: "none", padding: "0.25rem 0 0", margin: 0, display: "grid", gap: "0.45rem" }}>

@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 
 // A button that opens its content underneath. `label` draws the button.
+// The content is always in the page (closed = zero height and inert), so search
+// engines can read it and follow its links.
 export default function Expand({
   id,
   className,
@@ -22,7 +24,7 @@ export default function Expand({
       <button
         type="button"
         aria-expanded={open}
-        aria-controls={open ? id : undefined}
+        aria-controls={id}
         onClick={() => setOpen((v) => !v)}
         className={className}
         style={{ cursor: "pointer" }}
@@ -32,20 +34,16 @@ export default function Expand({
           +
         </motion.span>
       </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={id}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            style={{ overflow: "hidden" }}
-          >
-            {children}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div
+        id={id}
+        inert={!open}
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        style={{ overflow: "hidden" }}
+      >
+        {children}
+      </motion.div>
     </>
   );
 }
