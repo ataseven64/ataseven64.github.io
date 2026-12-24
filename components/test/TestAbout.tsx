@@ -13,7 +13,7 @@ type Entry = { key: string; when: string; title: string; org: string; kind: Kind
 // sit in separate "Experience" and "Education" lists opens in place.
 const path: Entry[] = [
   { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
-  { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · High Honor Dean's List", kind: "School" },
+  { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · High Honor certificate, 3 semesters", kind: "School" },
   {
     key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Club Activity",
     more: [
@@ -28,7 +28,7 @@ const path: Entry[] = [
       "Reduced manual planning effort by 20% in weekly replenishment decisions.",
     ],
   },
-  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · GPA 3.72 · High Honor Dean's List", kind: "School" },
+  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · High Honors · GPA 3.72", kind: "School" },
   { key: "seom", when: "2026 – now", title: "Built SEOM", org: "SEO automation platform, live and tested against Google Lighthouse", kind: "Side Project", current: true },
 ];
 

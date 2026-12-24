@@ -13,13 +13,13 @@ const education = [
     degree: "M.S. in Business Analytics",
     institution: "Boston University, Questrom School of Business",
     period: "Sep 2025 – Dec 2026",
-    notes: ["Graduated", "GPA 3.72", "High Honor Dean's List", "Marketing Analytics concentration"],
+    notes: ["Graduated", "GPA 3.72", "High Honors", "Marketing Analytics concentration"],
   },
   {
     degree: "B.S. in Economics and B.S. in Management (double major), Minor in Business Analytics",
     institution: "Sabancı University, Istanbul",
     period: "Sep 2020 – 2024",
-    notes: ["Double major", "High Honor Dean's List"],
+    notes: ["Double major", "High Honor certificate, 3 semesters"],
   },
   {
     degree: "High School Diploma",
