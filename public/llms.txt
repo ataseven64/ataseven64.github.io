@@ -1,6 +1,6 @@
 # Burak Ataseven
 
-> Business analytics graduate (M.S., Boston University Questrom School of Business, Dec 2026) and founder of SEOM, an SEO automation platform. Builds data products, analyzes large datasets, and ships AI tools that keep a human in charge of every decision. Based in Boston, MA. Open to analytics, data science and AI product roles.
+> Business analytics graduate (M.S., Boston University Questrom School of Business, Dec 2026) who built SEOM, an SEO automation platform. Builds data products, analyzes large datasets, and ships AI tools that keep a human in charge of every decision. Based in Boston, MA. Open to analytics, data science and AI product roles.
 
 ## Projects
 
@@ -13,7 +13,7 @@
 ## About
 
 - Education: M.S. Business Analytics, Boston University (2026); B.S. Economics and Management (double major), Minor in Business Analytics, Sabancı University (2024).
-- Experience: Founder & Product Manager, SEOM; Data Analyst Intern, FLO Retailing; Co-President, Sabancı University Sports Club.
+- Experience: built SEOM (side project); Data Analyst Intern, FLO Retailing; Co-President, Sabancı University Sports Club.
 - Skills: Python, SQL (BigQuery), PySpark, scikit-learn, Power BI, Tableau, AI agent orchestration, LLM evaluation.
 
 ## Links

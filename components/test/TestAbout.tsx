@@ -59,7 +59,7 @@ export default function TestAbout() {
         </div>
 
         <Reveal>
-          <div id="path" className="t-path-head">
+          <div id="resume" className="t-path-head">
             <h2 className="display t-path-title">The path so far.</h2>
             {site.resume && (
               <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn-pill" style={{ minHeight: 48, paddingInline: "1.25rem" }}>

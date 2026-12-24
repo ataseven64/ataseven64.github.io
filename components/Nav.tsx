@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { scrollInPage } from "@/lib/in-page-scroll";
 import { motion } from "motion/react";
-import { FileText, House, Layers, Mail, User } from "lucide-react";
+import { House, Layers, Mail, User } from "lucide-react";
 import { Dock, DockIcon } from "@/components/ui/dock";
 
 // Lucide dropped brand icons in v1; these are its last GitHub/LinkedIn
@@ -44,9 +44,8 @@ type Item = {
 const groups: Item[][] = [
   [{ label: "Home", href: "/", icon: <House size={20} />, section: "hero", desktopOnly: true }],
   [
-    { label: "Work", href: "/#work", icon: <Layers size={20} />, section: "work" },
     { label: "About", href: "/#about", icon: <User size={20} />, section: "about" },
-    { label: "Résumé", href: "/#resume", icon: <FileText size={20} />, section: "resume" },
+    { label: "Work", href: "/#work", icon: <Layers size={20} />, section: "work" },
     { label: "Contact", href: "/#contact", icon: <Mail size={20} />, section: "contact" },
   ],
   [
@@ -58,25 +57,6 @@ const groups: Item[][] = [
 // Page sections in order, mapped to the dock item that owns them.
 const sections: [id: string, owner: string][] = [
   ["hero", "hero"],
-  ["work", "work"],
-  ["more-projects", "work"],
-  ["about", "about"],
-  ["resume", "resume"],
-  ["life", "about"],
-  ["contact", "contact"],
-];
-
-// The /test draft: About comes first and there is no separate résumé section.
-const testGroups: Item[][] = [
-  [{ ...groups[0][0], href: "/test/" }],
-  ["About", "Work", "Contact"].map((label) => {
-    const item = groups[1].find((i) => i.label === label)!;
-    return { ...item, href: `/test/#${item.section}` };
-  }),
-  groups[2],
-];
-const testSections: [id: string, owner: string][] = [
-  ["hero", "hero"],
   ["about", "about"],
   ["ai", "about"],
   ["work", "work"],
@@ -84,7 +64,7 @@ const testSections: [id: string, owner: string][] = [
   ["contact", "contact"],
 ];
 
-function useActiveSection(sections: [id: string, owner: string][]) {
+function useActiveSection() {
   const pathname = usePathname();
   const [active, setActive] = useState<string | null>(null);
 
@@ -115,18 +95,16 @@ function useActiveSection(sections: [id: string, owner: string][]) {
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [pathname, sections]);
+  }, [pathname]);
 
   return active;
 }
 
-export default function Nav({ draft = false }: { draft?: boolean }) {
-  const home = draft ? "/test/" : "/";
-  const dockGroups = draft ? testGroups : groups;
+export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [touch, setTouch] = useState(false);
   const hidden = false;
-  const active = useActiveSection(draft ? testSections : sections);
+  const active = useActiveSection();
 
   useEffect(() => {
     const query = window.matchMedia("(hover: none), (max-width: 639px)");
@@ -150,8 +128,8 @@ export default function Nav({ draft = false }: { draft?: boolean }) {
       <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, pointerEvents: "none" }}>
         <div className="wrap" style={{ display: "flex", alignItems: "center", height: "64px" }}>
           <Link
-            href={home}
-            onClick={(e) => scrollInPage(e, home)}
+            href="/"
+            onClick={(e) => scrollInPage(e, "/")}
             className="display brand-pill"
             data-scrolled={scrolled}
             style={{
@@ -194,7 +172,7 @@ export default function Nav({ draft = false }: { draft?: boolean }) {
           disableMagnification={touch}
           className="dock-bar"
         >
-          {dockGroups.flatMap((group, g) => {
+          {groups.flatMap((group, g) => {
             const items = group.filter((item) => !(touch && item.desktopOnly));
             if (!items.length) return [];
             const icons = items.map((item) => {

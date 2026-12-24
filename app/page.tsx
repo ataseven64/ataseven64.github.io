@@ -1,32 +1,37 @@
 import Nav from "@/components/Nav";
-import { personJsonLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd";
+import { personJsonLd } from "@/lib/structured-data";
 import Footer from "@/components/Footer";
-import Hero from "@/components/sections/Hero";
-import Stats from "@/components/sections/Stats";
-import About from "@/components/sections/About";
-import FeaturedWork from "@/components/sections/FeaturedWork";
-import MoreProjects from "@/components/sections/MoreProjects";
-import ResumeBlock from "@/components/sections/ResumeBlock";
 import Contact from "@/components/sections/Contact";
 import Life from "@/components/sections/Life";
+import TestHero from "@/components/test/TestHero";
+import TestAbout from "@/components/test/TestAbout";
+import TestAI from "@/components/test/TestAI";
+import TestWork from "@/components/test/TestWork";
 
 export default function Home() {
   return (
-    <>
+    <div className="t-page">
       <JsonLd data={personJsonLd()} />
       <Nav />
       <main>
-        <Hero />
-        <Stats />
-        <FeaturedWork />
-        <MoreProjects />
-        <About />
-        <ResumeBlock />
+        <TestHero />
+        <TestAbout />
+        <TestAI />
+        <TestWork />
         <Life />
-        <Contact />
+        <Contact resume />
       </main>
       <Footer />
-    </>
+      <style>{`
+        .t-page .section { padding-block: clamp(4.5rem, 7vw, 6rem); }
+        /* Touch screens keep :hover after a tap, so the button looked pressed. */
+        @media (hover: none) {
+          .t-page .obsidian-discover-button:hover .obsidian-discover-button__fill { width: 52px; }
+          .t-page .obsidian-discover-button:hover .obsidian-discover-button__icon { transform: none; }
+          .t-page .btn-pill:hover { border-color: var(--rule-strong); background-color: transparent; }
+        }
+      `}</style>
+    </div>
   );
 }
