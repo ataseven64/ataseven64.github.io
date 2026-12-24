@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { tools } from "./tool-logos";
+import Expand from "./Expand";
+import { moreTools, toolGroups, type ToolGroup } from "./tool-logos";
 
 // Three working rules, each backed by the project that shows it.
 const rules = [
@@ -26,29 +27,49 @@ const rules = [
   },
 ];
 
-export default function TestAI() {
+function Groups({ groups }: { groups: ToolGroup[] }) {
   return (
-    <section id="ai" className="section">
-      <div className="wrap">
-        <Reveal>
-          <h2 className="display t-ai-title">
-            I&apos;ve used AI <span style={{ color: "var(--accent)" }}>every day for two years.</span>
-          </h2>
-          <p className="prose" style={{ color: "var(--paper-dim)", maxWidth: 620 }}>
-            The models kept changing, so I kept learning: how they work, how to prompt them, and how to build pipelines I can rely on.
-          </p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <ul className="t-tools" aria-label="Tools I use">
-            {tools.map((t) => (
+    <div className="t-tools">
+      {groups.map((g) => (
+        <div key={g.title}>
+          <h3 className="t-tools-title">{g.title}</h3>
+          <ul>
+            {g.tools.map((t) => (
               <li key={t.name}>
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" fillRule="evenodd" clipRule="evenodd" aria-hidden="true">
+                <svg viewBox={t.box ?? "0 0 24 24"} width="24" height="24" fill="currentColor" fillRule="evenodd" clipRule="evenodd" aria-hidden="true">
                   <path d={t.path} />
                 </svg>
                 {t.name}
               </li>
             ))}
           </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function TestAI() {
+  return (
+    <section id="ai" className="section">
+      <div className="wrap">
+        <Reveal>
+          <h2 className="display t-ai-title">
+            I&apos;ve used AI and data tools <span style={{ color: "var(--accent)" }}>every day for two years.</span>
+          </h2>
+          <p className="prose" style={{ color: "var(--paper-dim)", maxWidth: 620 }}>
+            AI kept changing, so I kept learning: how they work, how to prompt them, and how to build pipelines I can rely on.
+          </p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <Groups groups={toolGroups} />
+          <Expand
+            id="more-tools"
+            className="t-more-tools"
+            label={(open) => (open ? "Show fewer" : `See ${moreTools.reduce((n, g) => n + g.tools.length, 0)} more tools`)}
+          >
+            <Groups groups={moreTools} />
+          </Expand>
           <p className="t-tools-note">Tools I use. Logos belong to their owners, and none of these companies endorse this site.</p>
         </Reveal>
         <p className="prose" style={{ marginTop: "2.5rem" }}>Three rules stuck:</p>
@@ -66,11 +87,20 @@ export default function TestAI() {
       </div>
       <style>{`
         .t-ai-title { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1.02; margin-bottom: 1rem; max-width: 760px; }
-        .t-tools { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; }
-        .t-tools li { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-display), sans-serif; font-size: 1.125rem; font-weight: 600; color: var(--paper); }
+        .t-tools { margin-top: 2.25rem; display: grid; gap: 1.75rem; }
+        .t-tools-title { font-family: var(--font-body), serif; font-size: 1rem; font-weight: 400; color: var(--paper-dim); margin-bottom: 0.9rem; }
+        .t-tools ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem 1rem; }
+        .t-tools li { display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-display), sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.2; color: var(--paper); }
+        .t-more-tools { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; margin-top: 1rem; font-family: var(--font-display), sans-serif; font-size: 1.0625rem; font-weight: 600; color: var(--accent); }
+        .t-more-tools .t-plus { font-size: 1.25rem; line-height: 1; }
+        #more-tools .t-tools { margin-top: 1rem; }
         .t-tools svg { flex: none; }
         .t-tools-note { margin-top: 1.25rem; font-size: 0.875rem; color: var(--paper-faint); }
-        @media (min-width: 640px) { .t-tools { display: flex; flex-wrap: wrap; gap: 1.25rem 2.25rem; } }
+        @media (min-width: 640px) { .t-tools ul { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; } }
+        @media (min-width: 900px) {
+          .t-tools > div { display: grid; grid-template-columns: 12rem 1fr; align-items: baseline; }
+          .t-tools-title { margin: 0; }
+        }
         .t-ai-rules { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 2rem; }
         .t-ai-rule { display: flex; flex-direction: column; border-top: 1px solid var(--rule-strong); padding-top: 1.5rem; }
         .t-ai-rule-title { font-size: 1.4rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 0.6rem; }
