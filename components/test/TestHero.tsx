@@ -33,8 +33,13 @@ export default function TestHero() {
           {site.hero.ending}
         </h1>
         <p className="prose t-hero-sub">
-          Hi, I&apos;m Burak. I love data, I learned to master it at Boston University, and I build AI tools on the side.
-          Bring me your messiest problem.
+          Hi, I&apos;m Burak. I studied economics and management, fell in love with data, and mastered it at Boston
+          University, graduating with High Honors. I also build AI tools on the side. Bring me your messiest problem.
+        </p>
+        <p className="t-hero-degrees">
+          <span>M.S. Business Analytics, High Honors</span>
+          <span>B.S. Economics &amp; Management (double major)</span>
+          <span>Minor in Business Analytics</span>
         </p>
         <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
           {/* Plain anchors: they scroll without JavaScript, so a tap always lands. */}
@@ -55,13 +60,20 @@ export default function TestHero() {
         .t-hero-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; color: var(--support); }
         .t-hero-title { font-size: clamp(2.75rem, 6.2vw, 5.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; margin-bottom: 1.25rem; }
         .t-hero-flip { color: var(--accent); }
-        .t-hero-sub { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.5; color: var(--paper-dim); max-width: 520px; margin-bottom: 2rem; }
+        .t-hero-sub { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.5; color: var(--paper-dim); max-width: 540px; margin-bottom: 1.1rem; }
+        .t-hero-degrees { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9375rem; line-height: 1.5; color: var(--paper-dim); max-width: 540px; margin-bottom: 2rem; }
         .t-hero-viz { position: absolute; width: 80vw; height: 80vw; right: -8vw; top: 1rem; opacity: 0.18; }
         .t-hero-break { display: none; }
         @media (min-width: 900px) {
           .t-hero { padding-block: 9rem 6rem; }
           .t-hero-viz { width: min(38vw, 520px); height: min(38vw, 520px); right: 5vw; top: 50%; translate: 0 -46%; opacity: 1; }
           .t-hero-break { display: inline; }
+        }
+        /* Short laptop screens: keep the buttons clear of the bottom bar. */
+        @media (min-width: 900px) and (max-height: 860px) {
+          .t-hero { padding-block: 6.25rem 6rem; }
+          .t-hero-sub { margin-bottom: 0.9rem; }
+          .t-hero-degrees { margin-bottom: 1.4rem; }
         }
       `}</style>
     </section>

@@ -28,7 +28,7 @@ const path: Entry[] = [
       "Reduced manual planning effort by 20% in weekly replenishment decisions.",
     ],
   },
-  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · High Honors · GPA 3.72", kind: "School" },
+  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · High Honors", kind: "School" },
   { key: "seom", when: "2026 – now", title: "Built SEOM", org: "SEO automation platform, live and tested against Google Lighthouse", kind: "Side Project", current: true },
 ];
 

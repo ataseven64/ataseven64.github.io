@@ -68,7 +68,7 @@ export const site = {
     // Each string is one paragraph.
     paragraphs: [
       "I studied economics and management as a double major at Sabancı University in Istanbul, where I also co-led the university sports club, growing its revenue by 25% through sponsorships and 23 large events. An internship forecasting demand at FLO, Turkey's largest footwear retailer, showed me how much a good analysis can change a weekly decision.",
-      "I recently graduated with an M.S. in Business Analytics from Boston University's Questrom School of Business (GPA 3.72). Along the way I founded SEOM, an SEO automation platform now in production, built my own job-search agent, and worked on team projects ranging from 14 European football leagues in PySpark to 6.4 million flights in a datathon.",
+      "I recently graduated with an M.S. in Business Analytics from Boston University's Questrom School of Business. Along the way I founded SEOM, an SEO automation platform now in production, built my own job-search agent, and worked on team projects ranging from 14 European football leagues in PySpark to 6.4 million flights in a datathon.",
       "What ties it together: I like turning data into something a person can actually act on, and I design AI tools so a human approves what matters. Outside work I love listening to music, and sometimes I DJ and mix. I'm looking for analytics, data science and AI product roles. If that's you, say hi.",
     ],
     tags: ["Boston, MA", "Founder · SEOM", "TR · EN"],
