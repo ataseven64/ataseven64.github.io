@@ -34,7 +34,7 @@ export const projectVisuals: Record<string, { headline?: { value: string; label:
           ariaLabel="Bar chart of average reactions per review: Elite 7.1, Power 3.3, Regular 1.9, Casual 1.2."
         />
         <Shot
-          src="/work/yelp-dashboard.jpg"
+          src="/work/yelp-tableau-dashboard.jpg"
           width={965}
           height={678}
           alt="Tableau dashboard with a US map of Yelp businesses, review activity by year, top categories and rating consistency"
@@ -81,7 +81,7 @@ export const projectVisuals: Record<string, { headline?: { value: string; label:
   "dj-transition": {
     body: (
       <Shot
-        src="/work/dj-analyzer.jpg"
+        src="/work/dj-audio-analyzer.jpg"
         width={1148}
         height={892}
         alt="Audio analyzer screen showing estimated tempo, key and energy above a waveform with beat markers"
