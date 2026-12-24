@@ -32,7 +32,10 @@ export default function TestHero() {
           />
           {site.hero.ending}
         </h1>
-        <p className="prose t-hero-sub">Business analytics graduate and founder of SEOM.</p>
+        <p className="prose t-hero-sub">
+          Hi, I&apos;m Burak. I love data, I learned to master it at Boston University, and I build AI tools on the side.
+          Bring me your messiest problem.
+        </p>
         <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
           {/* Plain anchors: they scroll without JavaScript, so a tap always lands. */}
           <a href="#work" className="obsidian-discover-button">

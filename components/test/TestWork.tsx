@@ -9,12 +9,12 @@ import Expand from "./Expand";
 
 // Row label and one short sentence per project. Charts, tech and links come
 // from the same lists the home page uses.
-const short: Record<string, { kind: string; text: string; team?: string }> = {
-  seom: { kind: "SEO automation platform", text: "Turns a site audit into ready-to-apply fixes for non-technical owners, then proves the change on re-audit." },
-  "job-agent": { kind: "Job-search assistant", text: "Finds real postings every morning, scores them against my résumé and prepares the application. I always click Submit." },
+const short: Record<string, { kind: string; text: string; team?: string; ai?: string }> = {
+  seom: { kind: "SEO automation platform", text: "Turns a site audit into ready-to-apply fixes for non-technical owners, then proves the change on re-audit.", ai: "Built with AI coding agents. The score itself comes from 34 fixed checks, not an AI guess, so the same site gets the same result every time." },
+  "job-agent": { kind: "Job-search assistant", text: "Finds real postings every morning, scores them against my résumé and prepares the application. I always click Submit.", ai: "Claude tailors the documents. Each one has to pass a check against a single fact file, so nothing is invented." },
   fairgame: { kind: "Football referee study", text: "Do referees favour the home side and the big clubs? Fan claims tested on 14 European leagues, 2012/13 to 2025/26.", team: "Team of five" },
   "chart-champ": { kind: "Flight disruption case", text: "Travel-policy advice from 6.4M flights, plus Safe Flight, a demo that scores each flight option by disruption risk.", team: "Team of three · Nov 2026" },
-  "eda-framework": { kind: "AI data analysis tool", text: "From raw file to model: Claude proposes cleaning steps you approve, then recommends and runs the ML methods worth trying.", team: "BU Questrom AI Hackathon 2026 · with Rahul Pujari" },
+  "eda-framework": { kind: "AI data analysis tool", text: "From raw file to model: Claude proposes cleaning steps you approve, then recommends and runs the ML methods worth trying.", team: "BU Questrom AI Hackathon 2026 · with Rahul Pujari", ai: "Claude writes the analysis code. The app checks it, runs it on the real data and retries if it fails. It also works as an MCP server with 8 tools." },
   yelp: { kind: "SQL & dashboards", text: "Where engagement concentrates across about 7M reviews and 150K businesses.", team: "Project manager · team of six" },
   "player-valuation": { kind: "Supervised ML", text: "Forecasts market value for 3,000+ players. The final model cut RMSE by 11% and surfaced 64 who look undervalued.", team: "Project manager" },
   "alone-tv": { kind: "Clustering", text: "Which traits and gear choices go with lasting longer on the survival show Alone.", team: "Team of four" },
@@ -35,6 +35,7 @@ function Row({ n, slug, title, live, children }: { n: number; slug: string; titl
             <span className="t-row-main">
               <span className="display t-row-title">
                 {title}
+                {short[slug].ai && <span className="mono t-ai-tag">AI</span>}
                 {live && (
                   <span className="eyebrow t-live">
                     <span className="dot-live" /> Live
@@ -53,11 +54,17 @@ function Row({ n, slug, title, live, children }: { n: number; slug: string; titl
 }
 
 function Text({ slug, children }: { slug: string; children?: ReactNode }) {
-  const { text, team } = short[slug];
+  const { text, team, ai } = short[slug];
   return (
     <div>
       <p className="prose" style={{ maxWidth: 520 }}>{text}</p>
       {team && <p className="prose" style={{ fontSize: "1rem", color: "var(--paper-dim)", marginTop: "0.5rem" }}>{team}</p>}
+      {ai && (
+        <div className="t-ai-note">
+          <p className="mono" style={{ fontSize: "0.875rem", color: "var(--accent)", marginBottom: "0.35rem" }}>How AI is used</p>
+          <p className="prose" style={{ fontSize: "1rem", lineHeight: 1.6 }}>{ai}</p>
+        </div>
+      )}
       {children && <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", marginTop: "1.5rem" }}>{children}</div>}
     </div>
   );
@@ -141,6 +148,8 @@ export default function TestWork() {
         .t-row-main { flex: 1; min-width: 0; display: grid; gap: 0.25rem; }
         .t-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.1; transition: color 200ms ease; }
         .t-row-kind { font-size: 1rem; color: var(--paper-dim); }
+        .t-ai-tag { font-size: 0.8125rem; font-weight: 500; line-height: 1; letter-spacing: 0.06em; padding: 0.3rem 0.5rem; border-radius: 6px; color: var(--accent); background: var(--accent-dim); }
+        .t-ai-note { max-width: 520px; margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--rule-strong); }
         .t-live { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); }
         .t-row-btn .t-plus { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--rule-strong); color: var(--accent); font-family: var(--font-mono), monospace; }
         .t-detail { display: grid; gap: 1.75rem; padding: 0.5rem 0 2rem; }

@@ -78,6 +78,7 @@ const testGroups: Item[][] = [
 const testSections: [id: string, owner: string][] = [
   ["hero", "hero"],
   ["about", "about"],
+  ["ai", "about"],
   ["work", "work"],
   ["life", "about"],
   ["contact", "contact"],

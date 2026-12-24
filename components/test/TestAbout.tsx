@@ -29,7 +29,7 @@ const path: Entry[] = [
     ],
   },
   { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · GPA 3.8 · High Honor Dean's List", kind: "School" },
-  { key: "seom", when: "2026 – now", title: "Founder & Product Manager", org: "SEOM · SEO automation platform, live in production", kind: "Side Project", current: true },
+  { key: "seom", when: "2026 – now", title: "Built SEOM", org: "SEO automation platform, live and tested against Google Lighthouse", kind: "Side Project", current: true },
 ];
 
 const pills = { display: "flex", flexWrap: "wrap", gap: "0.35rem" } as const;

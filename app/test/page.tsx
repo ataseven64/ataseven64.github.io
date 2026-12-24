@@ -5,6 +5,7 @@ import Contact from "@/components/sections/Contact";
 import Life from "@/components/sections/Life";
 import TestHero from "@/components/test/TestHero";
 import TestAbout from "@/components/test/TestAbout";
+import TestAI from "@/components/test/TestAI";
 import TestWork from "@/components/test/TestWork";
 
 // burakataseven.com/test: a draft of the home page built from the Dec 2026
@@ -22,6 +23,7 @@ export default function TestPage() {
       <main>
         <TestHero />
         <TestAbout />
+        <TestAI />
         <TestWork />
         <Life />
         <Contact resume />
