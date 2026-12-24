@@ -11,7 +11,9 @@ const socialLinks = [
   { label: "GitHub", href: site.github },
 ].filter((l) => l.href);
 
-export default function Contact() {
+// `resume` adds a link to the PDF beside LinkedIn and GitHub.
+export default function Contact({ resume = false }: { resume?: boolean }) {
+  const links = resume && site.resume ? [...socialLinks, { label: "Résumé (PDF)", href: site.resume }] : socialLinks;
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -111,7 +113,7 @@ export default function Contact() {
         <Reveal delay={0.1}>
           <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", justifyContent: "center", marginBottom: "4.5rem" }}>
             <DiscoverButton label={site.email} href={`mailto:${site.email}`} external />
-            {socialLinks.map(({ label, href }) => (
+            {links.map(({ label, href }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn-pill">
                 {label} <span aria-hidden="true">↗︎</span>
               </a>

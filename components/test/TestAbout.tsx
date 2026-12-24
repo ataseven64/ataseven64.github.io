@@ -59,7 +59,14 @@ export default function TestAbout() {
         </div>
 
         <Reveal>
-          <h2 id="path" className="display t-path-title">The path so far.</h2>
+          <div id="path" className="t-path-head">
+            <h2 className="display t-path-title">The path so far.</h2>
+            {site.resume && (
+              <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn-pill" style={{ minHeight: 48, paddingInline: "1.25rem" }}>
+                Résumé (PDF) <span aria-hidden="true">↗︎</span>
+              </a>
+            )}
+          </div>
         </Reveal>
         <div className="t-path">
           <Timeline
@@ -123,7 +130,8 @@ export default function TestAbout() {
         .t-about { display: grid; gap: 2rem; align-items: center; }
         .t-photo { position: relative; aspect-ratio: 1; max-width: 380px; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 18px; background: var(--ground-2); }
         .t-quote { font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.08; margin-bottom: 1.25rem; max-width: 640px; }
-        .t-path-title { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1; margin: clamp(3.5rem, 7vw, 5.5rem) 0 2.25rem; }
+        .t-path-title { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1; }
+        .t-path-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin: clamp(3.5rem, 7vw, 5.5rem) 0 2.25rem; }
         .t-path { display: grid; gap: 2rem; align-items: start; }
         .t-more { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: var(--font-mono), monospace; font-size: 0.875rem; color: var(--accent); }
         .t-path .drawer-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; cursor: pointer; text-align: left; }

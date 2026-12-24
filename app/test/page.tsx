@@ -24,7 +24,7 @@ export default function TestPage() {
         <TestAbout />
         <TestWork />
         <Life />
-        <Contact />
+        <Contact resume />
       </main>
       <Footer />
       <style>{`
