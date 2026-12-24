@@ -53,7 +53,7 @@ export default function TestAbout() {
               I like turning data into something a person can actually act on, and I design AI tools so a human approves what matters.
             </p>
             <p className="prose" style={{ color: "var(--paper-dim)", maxWidth: 600 }}>
-              Outside work I DJ and produce music, and follow stock markets and macroeconomics.
+              When the laptop closes, the music starts: I DJ and make my own tracks. I also played American football for two seasons at university, and I can&apos;t stop checking the markets.
             </p>
           </Reveal>
         </div>

@@ -20,7 +20,7 @@ export default function Seom() {
     <CaseStudyLayout
       title="SEOM"
       oneliner="Honest SEO audits that fix what they find, and prove the change. SEOM crawls a website, judges it check by check, writes the actual fixes, and shows the score improvement on re-audit."
-      badge="Live · Founder & product manager"
+      badge="Live · Built SEOM"
       badgeColor="signal"
       stats={[
         { value: "34", label: "Deterministic checks" },
@@ -80,9 +80,9 @@ export default function Seom() {
 
       <Section title="My role">
         <BodyText>
-          I founded SEOM and own the product: the vision, the rubric behind
-          every check, the MVP roadmap, and the launch to production. I built
-          it with AI coding agents, which made the evaluation and guardrail
+          I built SEOM and own the product: the vision, the rubric behind
+          every check, the MVP roadmap, and the launch to production. I used
+          AI coding agents, which made the evaluation and guardrail
           work the most important part of the job.
         </BodyText>
       </Section>
