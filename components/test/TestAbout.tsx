@@ -41,7 +41,7 @@ export default function TestAbout() {
         <div className="t-about">
           <Reveal>
             <div className="t-photo">
-              <Image src={site.headshot} alt={site.name} fill sizes="(max-width: 900px) 90vw, 340px" style={{ objectFit: "cover", objectPosition: "center top" }} priority />
+              <Image src={site.headshot} alt={site.name} fill sizes="(max-width: 900px) 90vw, 340px" style={{ objectFit: "cover", objectPosition: "center bottom" }} priority />
             </div>
           </Reveal>
           <Reveal delay={0.05}>
@@ -128,7 +128,7 @@ export default function TestAbout() {
       </div>
       <style>{`
         .t-about { display: grid; gap: 2rem; align-items: center; }
-        .t-photo { position: relative; aspect-ratio: 1; max-width: 380px; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 18px; background: var(--ground-2); }
+        .t-photo { position: relative; aspect-ratio: 10 / 11; max-width: 380px; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 18px; background: var(--ground-2); }
         .t-quote { font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.08; margin-bottom: 1.25rem; max-width: 640px; }
         .t-path-title { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1; }
         .t-path-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin: clamp(3.5rem, 7vw, 5.5rem) 0 2.25rem; }
