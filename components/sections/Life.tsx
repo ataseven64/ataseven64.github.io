@@ -47,9 +47,11 @@ export default function Life() {
                   <span className="display" style={{ fontSize: "1.3125rem", fontWeight: 700, letterSpacing: "-0.01em" }}>
                     {p.title}
                   </span>
-                  <span className="mono" style={{ fontSize: "0.875rem", color: "var(--paper-dim)", letterSpacing: "0.04em" }}>
-                    {p.note}
-                  </span>
+                  {p.note && (
+                    <span className="mono" style={{ fontSize: "0.875rem", color: "var(--paper-dim)", letterSpacing: "0.04em" }}>
+                      {p.note}
+                    </span>
+                  )}
                 </figcaption>
               </figure>
             </Reveal>
