@@ -12,7 +12,7 @@
 
 ## About
 
-- Education: M.S. Business Analytics, Boston University (2026); B.S. Economics and Management (double major), Minor in Business Analytics, Sabancı University (2024).
+- Education: M.S. Business Analytics, Boston University (2026); B.S. Economics and Management (double major), Minor in Business Analytics, Sabancı University (2025).
 - Experience: built SEOM (side project); Data Analyst Intern, FLO Retailing; Co-President, Sabancı University Sports Club.
 - Skills: Python, SQL (BigQuery), PySpark, scikit-learn, Power BI, Tableau, AI agent orchestration, LLM evaluation.
 
