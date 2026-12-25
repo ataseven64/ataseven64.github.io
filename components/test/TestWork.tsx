@@ -6,16 +6,17 @@ import Reveal from "@/components/Reveal";
 import { projectVisuals } from "./projectVisuals";
 import { studies } from "@/components/sections/FeaturedWork";
 import { tier2 } from "@/components/sections/MoreProjects";
+import { resultOf } from "@/content/case-studies";
 import Expand from "./Expand";
 
 // Row label (the result, for the main five) and one short text per project. Charts, tech and links come
 // from the same lists the home page uses.
 const short: Record<string, { kind: string; text: string; team?: string; ai?: string }> = {
-  seom: { kind: "SEO audits that match Google Lighthouse 95.8% of the time", text: "Turns a site audit into ready-to-apply fixes for non-technical owners, then proves the change on re-audit.", ai: "Built with AI coding agents. The score itself comes from 34 fixed checks, not an AI guess, so the same site gets the same result every time." },
-  "job-agent": { kind: "Searches 9 hiring systems every morning and drafts my applications", text: "Finds real postings every morning, scores them against my résumé and prepares the application. I always click Submit.", ai: "Claude tailors the documents. Each one has to pass a check against a single fact file, so nothing is invented." },
-  fairgame: { kind: "Much richer clubs score 2.2x the penalty goals of their opponents", text: "Do referees favour the home side and the big clubs? Fan claims tested on 14 European leagues, 2012/13 to 2025/26.", team: "Team of five" },
-  "chart-champ": { kind: "Early flights: 4.9% disrupted. Late-day flights: 14.5%.", text: "Travel-policy advice from 6.4M flights, plus Safe Flight, a demo that scores each flight option by disruption risk.", team: "Team of three · Nov 2026" },
-  "eda-framework": { kind: "Raw file to ML model, with a person approving every change", text: "From raw file to model: Claude proposes cleaning steps you approve, then recommends and runs the ML methods worth trying.", team: "BU Questrom AI Hackathon 2026 · with Rahul Pujari", ai: "I worked on the analysis code myself, with Claude as a helper. In the app, Claude drafts each analysis, then the app checks it, runs it on your real data and retries if it fails. It also works as an MCP server with 8 tools." },
+  seom: { kind: resultOf("seom"), text: "Turns a site audit into ready-to-apply fixes for non-technical owners, then proves the change on re-audit.", ai: "Built with AI coding agents. The score itself comes from 34 fixed checks, not an AI guess, so the same site gets the same result every time." },
+  "job-agent": { kind: resultOf("job-agent"), text: "Finds real postings every morning, scores them against my résumé and prepares the application. I always click Submit.", ai: "Claude tailors the documents. Each one has to pass a check against a single fact file, so nothing is invented." },
+  fairgame: { kind: resultOf("fairgame"), text: "Do referees favour the home side and the big clubs? Fan claims tested on 14 European leagues, 2012/13 to 2025/26.", team: "Team of five" },
+  "chart-champ": { kind: resultOf("chart-champ"), text: "Travel-policy advice from 6.4M flights, plus Safe Flight, a demo that scores each flight option by disruption risk.", team: "Team of three · Nov 2026" },
+  "eda-framework": { kind: resultOf("eda-framework"), text: "From raw file to model: Claude proposes cleaning steps you approve, then recommends and runs the ML methods worth trying.", team: "BU Questrom AI Hackathon 2026 · with Rahul Pujari", ai: "I worked on the analysis code myself, with Claude as a helper. In the app, Claude drafts each analysis, then the app checks it, runs it on your real data and retries if it fails. It also works as an MCP server with 8 tools." },
   yelp: { kind: "SQL & dashboards", text: "Where engagement concentrates across about 7M reviews and 150K businesses.", team: "Project manager · team of six" },
   "player-valuation": { kind: "Supervised ML", text: "What is a football player worth? We tested models on 3,000+ players, cut the error against a simple baseline and flagged 64 who look undervalued.", team: "Project manager" },
   "alone-tv": { kind: "Unsupervised ML", text: "What types of people last on the survival show Alone? I grouped 94 contestants by age, days lasted, placement and medical exits, without telling the model what to look for.", team: "My part of a team-of-four project" },

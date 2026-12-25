@@ -3,10 +3,12 @@
 import { motion, useInView } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import { caseStudies } from "@/content/case-studies";
 import { useCountUp } from "@/components/charts/useCountUp";
 
 export type StatChip = { value: string; label: string };
@@ -188,9 +190,50 @@ export default function CaseStudyLayout({
         </section>
 
         <div className="wrap" style={{ marginTop: "4.5rem" }}>{children}</div>
+        <MoreProjects />
       </main>
       <Footer />
     </>
+  );
+}
+
+/** Links to the other case studies, so every project is reachable from its neighbours. */
+function MoreProjects() {
+  const pathname = usePathname();
+  const others = caseStudies.filter((c) => !pathname.startsWith(`/work/${c.slug}`));
+  return (
+    <nav className="wrap cs-more" aria-labelledby="more-projects-title">
+      <h2 id="more-projects-title" className="display" style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+        More projects
+      </h2>
+      <ul>
+        {others.map((c) => (
+          <li key={c.slug}>
+            <Link href={`/work/${c.slug}`}>
+              <span className="display cs-more-title">{c.title}</span>
+              <span className="prose cs-more-result">{c.result}</span>
+              <span aria-hidden="true" className="cs-more-arrow">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <style>{`
+        .cs-more { margin-top: 5rem; }
+        .cs-more ul { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+        .cs-more li { border-bottom: 1px solid var(--rule-strong); }
+        .cs-more a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1.25rem; padding: 1.15rem 0; color: var(--paper); }
+        .cs-more-title { font-size: 1.375rem; font-weight: 700; line-height: 1.15; transition: color 200ms ease; }
+        .cs-more-result { grid-row: 2; font-size: 1rem; line-height: 1.5; color: var(--paper-dim); }
+        .cs-more-arrow { grid-column: 2; grid-row: 1 / 3; color: var(--accent); }
+        @media (hover: hover) { .cs-more a:hover .cs-more-title { color: var(--accent); } }
+        @media (min-width: 900px) {
+          .cs-more a { grid-template-columns: 1fr auto auto; }
+          .cs-more-title { grid-column: 1; grid-row: 1; }
+          .cs-more-result { grid-column: 2; grid-row: 1; }
+          .cs-more-arrow { grid-column: 3; grid-row: 1; }
+        }
+      `}</style>
+    </nav>
   );
 }
 

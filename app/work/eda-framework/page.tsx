@@ -8,7 +8,7 @@ const PAGE = {
   slug: "eda-framework",
   title: "EDA Framework",
   description:
-    "AI-assisted data analysis: Claude cleans your data with your approval, then recommends supervised and unsupervised machine learning methods, runs them on the data and explains the results.",
+    "AI-assisted data analysis: Claude cleans your data with your approval, then recommends machine learning methods, runs them and explains the results.",
 };
 
 export const metadata: Metadata = projectMetadata(PAGE.slug, PAGE.title, PAGE.description);

@@ -8,7 +8,7 @@ const PAGE = {
   slug: "job-agent",
   title: "Job Agent",
   description:
-    "A local-first job-search agent: scrapes real postings, scores fit against my résumé, flags sponsorship stance and legitimacy, and prepares applications. I always click Submit.",
+    "A local-first job-search agent that finds real postings, scores each one against my résumé, flags problems and prepares applications. I always click Submit.",
 };
 
 export const metadata: Metadata = projectMetadata(PAGE.slug, PAGE.title, PAGE.description);

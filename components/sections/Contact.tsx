@@ -112,7 +112,11 @@ export default function Contact({ resume = false }: { resume?: boolean }) {
         </Reveal>
         <Reveal delay={0.1}>
           <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", justifyContent: "center" }}>
+            {/* Cloudflare rewrites plain email links into a page that returns 404.
+                These two comments tell it to leave this one alone. */}
+            <span hidden dangerouslySetInnerHTML={{ __html: "<!--email_off-->" }} />
             <DiscoverButton label={site.email} href={`mailto:${site.email}`} external />
+            <span hidden dangerouslySetInnerHTML={{ __html: "<!--/email_off-->" }} />
             {links.map(({ label, href }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn-pill">
                 {label} <span aria-hidden="true">↗︎</span>
