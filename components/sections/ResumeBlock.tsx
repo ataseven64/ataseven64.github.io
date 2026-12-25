@@ -18,7 +18,7 @@ const education = [
   {
     degree: "B.S. in Economics and B.S. in Management (double major), Minor in Business Analytics",
     institution: "Sabancı University, Istanbul",
-    period: "Sep 2020 – 2024",
+    period: "Sep 2020 – Jun 2025",
     notes: ["Double major", "High Honor certificate, 3 semesters"],
   },
   {
@@ -168,7 +168,7 @@ export type Kind = "Work" | "School" | "Side Project" | "Competition" | "Club Ac
 
 const summary: { key: string; when: string; title: string; org: string; kind: Kind; current?: boolean }[] = [
   { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
-  { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · graduated 2024", kind: "School" },
+  { key: "sabanci", when: "2020 – 25", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · graduated 2025", kind: "School" },
   { key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Club Activity" },
   { key: "flo", when: "2023", title: "Data Analyst Intern", org: "FLO Retailing · demand forecasting on 10M+ rows", kind: "Work" },
   { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · High Honors · graduated 2026", kind: "School" },
@@ -179,7 +179,7 @@ export const skillCount = Object.entries(skills)
   .filter(([category]) => category !== "Spoken languages")
   .reduce((n, [, items]) => n + items.length, 0);
 
-export function Drawer({ title, count, children }: { title: string; count: string; children: ReactNode }) {
+export function Drawer({ title, count, children }: { title: string; count?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = `drawer-${title.toLowerCase().replace(/\s+/g, "-")}`;
   return (
@@ -195,7 +195,7 @@ export function Drawer({ title, count, children }: { title: string; count: strin
           <span className="display" style={{ fontSize: "1.25rem", fontWeight: 600, letterSpacing: "-0.01em" }}>
             {title}
           </span>
-          <span className="eyebrow">{count}</span>
+          {count && <span className="eyebrow">{count}</span>}
         </span>
         <motion.span
           aria-hidden="true"

@@ -4,23 +4,16 @@ import Image from "next/image";
 import { site } from "@/content/site";
 import Reveal from "@/components/Reveal";
 import { Timeline } from "@/components/ui/timeline";
-import { Drawer, Kind, certifications, skillCount, skills } from "@/components/sections/ResumeBlock";
+import { Drawer, Kind, certifications, skills } from "@/components/sections/ResumeBlock";
 import Expand from "./Expand";
 
 type Entry = { key: string; when: string; title: string; org: string; kind: Kind; current?: boolean; more?: string[]; link?: { href: string; label: string } };
 
-// This timeline is the résumé: one line per step, and the detail that used to
+// This timeline is the résumé, newest first: one line per step, and the detail that used to
 // sit in separate "Experience" and "Education" lists opens in place.
 const path: Entry[] = [
-  { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
-  { key: "sabanci", when: "2020 – 24", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · High Honor certificate, 3 semesters", kind: "School" },
-  {
-    key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Club Activity",
-    more: [
-      "Secured ₺500K+ in sponsorships and organized 23 large events for a 5,000+ member organization.",
-      "Played two seasons for the Seahawks, the university's American football team.",
-    ],
-  },
+  { key: "seom", when: "2026 – now", title: "Built SEOM", org: "SEO automation platform, live and tested against Google Lighthouse", kind: "Side Project", current: true, link: { href: "https://burakataseven.com/products/seom/", label: "Visit SEOM" } },
+  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · High Honors", kind: "School" },
   {
     key: "flo", when: "2023", title: "Data Analyst Intern", org: "FLO Retailing · demand forecasting on 10M+ rows", kind: "Work",
     more: [
@@ -28,8 +21,15 @@ const path: Entry[] = [
       "Reduced manual planning effort by 20% in weekly replenishment decisions.",
     ],
   },
-  { key: "bu", when: "2025 – 26", title: "M.S. Business Analytics", org: "Boston University, Questrom · Marketing Analytics concentration · High Honors", kind: "School" },
-  { key: "seom", when: "2026 – now", title: "Built SEOM", org: "SEO automation platform, live and tested against Google Lighthouse", kind: "Side Project", current: true, link: { href: "https://burakataseven.com/products/seom/", label: "Visit SEOM" } },
+  {
+    key: "club", when: "2021 – 25", title: "Co-President", org: "Sabancı University Sports Club · +25% revenue", kind: "Club Activity",
+    more: [
+      "Secured ₺500K+ in sponsorships and organized 23 large events for a 5,000+ member organization.",
+      "Played two seasons for the Seahawks, the university's American football team.",
+    ],
+  },
+  { key: "sabanci", when: "2020 – 25", title: "B.S. Economics & Management (double major)", org: "Sabancı University, Istanbul · Minor in Business Analytics · High Honor certificate, 3 semesters", kind: "School" },
+  { key: "sakal", when: "2018", title: "High School Diploma", org: "SAKAL High School · Uşak, Turkey", kind: "School" },
 ];
 
 const pills = { display: "flex", flexWrap: "wrap", gap: "0.35rem" } as const;
@@ -104,7 +104,7 @@ export default function TestAbout() {
           />
 
           <div style={{ borderTop: "1px solid var(--rule)" }}>
-            <Drawer title="Skills" count={`${skillCount} tools · ${skills["Spoken languages"].length} languages`}>
+            <Drawer title="Skills">
               <div style={{ display: "grid", gap: "1.25rem" }}>
                 {Object.entries(skills).map(([category, items]) => (
                   <div key={category}>
@@ -138,8 +138,8 @@ export default function TestAbout() {
         .t-path-title { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1; }
         .t-path-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin: clamp(3.5rem, 7vw, 5.5rem) 0 2.25rem; }
         .t-path { display: grid; gap: 2rem; align-items: start; }
-        /* Phone: start the path at university. */
-        @media (max-width: 639px) { .t-path > div:first-child > div:first-child { display: none; } }
+        /* Phone: the path ends at university, without high school. The last div is the line. */
+        @media (max-width: 639px) { .t-path > div:first-child > div:nth-last-child(2) { display: none; } }
         .t-more { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: var(--font-mono), monospace; font-size: 0.875rem; color: var(--accent); }
         .t-path .drawer-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; cursor: pointer; text-align: left; }
         .t-path .drawer-plus { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--rule-strong); color: var(--accent); font-family: var(--font-mono), monospace; }
