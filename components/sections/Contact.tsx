@@ -111,7 +111,7 @@ export default function Contact({ resume = false }: { resume?: boolean }) {
           </p>
         </Reveal>
         <Reveal delay={0.1}>
-          <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", justifyContent: "center", marginBottom: "4.5rem" }}>
+          <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", justifyContent: "center" }}>
             <DiscoverButton label={site.email} href={`mailto:${site.email}`} external />
             {links.map(({ label, href }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="btn-pill">
@@ -121,7 +121,7 @@ export default function Contact({ resume = false }: { resume?: boolean }) {
           </div>
         </Reveal>
 
-        <div style={{ maxWidth: "640px", margin: "0 auto", textAlign: "left" }}>
+        <div className="contact-form" style={{ maxWidth: "640px", margin: "0 auto", textAlign: "left" }}>
           <Reveal delay={0.12}>
             <p className="eyebrow" style={{ marginBottom: "1.25rem", textAlign: "center" }}>
               Or send a message
@@ -171,6 +171,9 @@ export default function Contact({ resume = false }: { resume?: boolean }) {
       </div>
 
       <style>{`
+        .contact-form { padding-top: 4.5rem; }
+        /* Phone: the email button above already opens a new message. */
+        @media (max-width: 639px) { .contact-form { display: none; } }
         @media (min-width: 560px) {
           .contact-two { grid-template-columns: 1fr 1fr !important; }
         }

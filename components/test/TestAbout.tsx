@@ -138,6 +138,8 @@ export default function TestAbout() {
         .t-path-title { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1; }
         .t-path-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin: clamp(3.5rem, 7vw, 5.5rem) 0 2.25rem; }
         .t-path { display: grid; gap: 2rem; align-items: start; }
+        /* Phone: start the path at university. */
+        @media (max-width: 639px) { .t-path > div:first-child > div:first-child { display: none; } }
         .t-more { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: var(--font-mono), monospace; font-size: 0.875rem; color: var(--accent); }
         .t-path .drawer-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; cursor: pointer; text-align: left; }
         .t-path .drawer-plus { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--rule-strong); color: var(--accent); font-family: var(--font-mono), monospace; }

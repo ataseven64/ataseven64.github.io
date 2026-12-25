@@ -27,6 +27,8 @@ const rules = [
   },
 ];
 
+const count = (groups: ToolGroup[]) => groups.reduce((n, g) => n + g.tools.length, 0);
+
 function Groups({ groups }: { groups: ToolGroup[] }) {
   return (
     <div className="t-tools">
@@ -66,7 +68,15 @@ export default function TestAI() {
           <Expand
             id="more-tools"
             className="t-more-tools"
-            label={(open) => (open ? "Show fewer" : `See ${moreTools.reduce((n, g) => n + g.tools.length, 0)} more tools`)}
+            label={(open) =>
+              open ? "Show fewer" : (
+                <>
+                  {/* Phones show four tools per group, so their button counts all of them. */}
+                  <span className="t-only-phone">See all {count(toolGroups) + count(moreTools)} tools</span>
+                  <span className="t-not-phone">See {count(moreTools)} more tools</span>
+                </>
+              )
+            }
           >
             <Groups groups={moreTools} />
           </Expand>
@@ -95,6 +105,12 @@ export default function TestAI() {
         .t-more-tools { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; margin-top: 1rem; font-family: var(--font-display), sans-serif; font-size: 1.0625rem; font-weight: 600; color: var(--accent); }
         .t-more-tools .t-plus { font-size: 1.25rem; line-height: 1; }
         #more-tools .t-tools { margin-top: 1rem; }
+        .t-only-phone { display: none; }
+        @media (max-width: 639px) {
+          .t-only-phone { display: inline; }
+          .t-not-phone { display: none; }
+          .t-tools:has(~ .t-more-tools[aria-expanded="false"]) li:nth-child(n + 5) { display: none; }
+        }
         .t-tools svg { flex: none; }
         .t-tools-note { margin-top: 1.25rem; font-size: 0.875rem; color: var(--paper-faint); }
         @media (min-width: 640px) { .t-tools ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; } }

@@ -81,10 +81,10 @@ export const site = {
     eyebrow: "Off the clock",
     title: "The people outside the work.",
     intro:
-      "I came to Boston from Istanbul and found friends from all over the world. Here are a few of the moments that made it feel like home.",
+      "From Istanbul to Boston, I've made friends from all over the world. Here are a few of my favorite moments with them.",
     photos: [
       { src: "/life/halloween.jpg", title: "Halloween in Boston", note: "Friends from all over the world. I'm the gladiator.", alt: "Burak dressed as a Roman gladiator, surrounded by friends in costumes", focus: "50% 60%", size: "wide" },
-      { src: "/life/friends.jpg", title: "The crew", note: "", alt: "Burak and four friends taking a selfie from below at night", focus: "50% 50%", size: "narrow" },
+      { src: "/life/friends.jpg", title: "Istanbul", note: "Great dinner, even better company.", alt: "Burak and four friends taking a selfie from below at night", focus: "50% 50%", size: "narrow" },
       { src: "/life/td-garden.jpg", title: "TD Garden", note: "Made the jumbotron at a Celtics game", alt: "Burak in a Celtics jersey on the big screen at TD Garden", focus: "50% 50%", size: "narrow" },
       { src: "/life/montenegro-top.jpg", title: "Montenegro", note: "Summer 2026, above the bay with friends", alt: "Burak and three friends sitting on a stone wall on a mountain overlooking the sea in Montenegro", focus: "50% 20%", size: "wide" },
     ],

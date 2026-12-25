@@ -98,6 +98,19 @@ export default function Life() {
           .life-narrow img { aspect-ratio: 3 / 4; }
           .life-caption { position: static; padding: 0.85rem 1.1rem 1rem; background: none; }
         }
+        /* Phone: one row to swipe. Same height, own shape, so nothing is cropped. */
+        @media (max-width: 639px) {
+          .life-mosaic {
+            display: flex; align-items: flex-start; overflow-x: auto; scroll-snap-type: x proximity;
+            --side: max(1.25rem, 5vw); margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); scroll-padding-inline: var(--side); scrollbar-width: none;
+          }
+          .life-mosaic::-webkit-scrollbar { display: none; }
+          /* Photos waiting off to the side should not fade in while swiping. */
+          .life-tile { flex: none; scroll-snap-align: start; opacity: 1 !important; transform: none !important; }
+          .life-wide { width: 20rem; }
+          .life-narrow { width: 11.25rem; }
+          .life-caption { padding-inline: 0.9rem; }
+        }
         /* Desktop: rows of [wide + narrow], alternating sides. The portrait
            photo keeps its full 3:4 shape; the landscape one stretches to match. */
         @media (min-width: 900px) {
