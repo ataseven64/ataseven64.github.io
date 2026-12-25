@@ -36,7 +36,7 @@ function Groups({ groups }: { groups: ToolGroup[] }) {
           <ul>
             {g.tools.map((t) => (
               <li key={t.name}>
-                <svg viewBox={t.box ?? "0 0 24 24"} width="24" height="24" fill="currentColor" fillRule="evenodd" clipRule="evenodd" aria-hidden="true">
+                <svg viewBox={t.box ?? "0 0 24 24"} width="18" height="18" fill="currentColor" fillRule="evenodd" clipRule="evenodd" aria-hidden="true">
                   <path d={t.path} />
                 </svg>
                 {t.name}
@@ -87,18 +87,19 @@ export default function TestAI() {
       </div>
       <style>{`
         .t-ai-title { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1.02; margin-bottom: 1rem; max-width: 760px; }
-        .t-tools { margin-top: 2.25rem; display: grid; gap: 1.75rem; }
-        .t-tools-title { font-family: var(--font-body), serif; font-size: 1rem; font-weight: 400; color: var(--paper-dim); margin-bottom: 0.9rem; }
+        .t-tools { margin-top: 2.25rem; display: grid; gap: 1.5rem; }
+        .t-tools > div { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+        .t-tools-title { font-family: var(--font-display), sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--paper); margin-bottom: 0.9rem; }
         .t-tools ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem 1rem; }
-        .t-tools li { display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-display), sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.2; color: var(--paper); }
+        .t-tools li { display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display), sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.5rem; color: var(--paper-dim); }
         .t-more-tools { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; margin-top: 1rem; font-family: var(--font-display), sans-serif; font-size: 1.0625rem; font-weight: 600; color: var(--accent); }
         .t-more-tools .t-plus { font-size: 1.25rem; line-height: 1; }
         #more-tools .t-tools { margin-top: 1rem; }
         .t-tools svg { flex: none; }
         .t-tools-note { margin-top: 1.25rem; font-size: 0.875rem; color: var(--paper-faint); }
-        @media (min-width: 640px) { .t-tools ul { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; } }
+        @media (min-width: 640px) { .t-tools ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; } }
         @media (min-width: 900px) {
-          .t-tools > div { display: grid; grid-template-columns: 12rem 1fr; align-items: baseline; }
+          .t-tools > div { display: grid; grid-template-columns: 14rem 1fr; column-gap: 2rem; align-items: start; }
           .t-tools-title { margin: 0; }
         }
         .t-ai-rules { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 2rem; }
