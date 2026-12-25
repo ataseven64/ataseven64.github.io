@@ -89,6 +89,15 @@ export default function Life() {
           background: linear-gradient(to top, color-mix(in srgb, var(--ground) 88%, transparent), transparent);
           color: var(--paper);
         }
+        /* Phone: the caption sits under the photo, so it never covers a face. */
+        @media (max-width: 899px) {
+          .life-tile { aspect-ratio: auto; }
+          .life-figure { height: auto; }
+          .life-figure img { position: relative !important; height: auto !important; }
+          .life-wide img { aspect-ratio: 4 / 3; }
+          .life-narrow img { aspect-ratio: 3 / 4; }
+          .life-caption { position: static; padding: 0.85rem 1.1rem 1rem; background: none; }
+        }
         /* Desktop: rows of [wide + narrow], alternating sides. The portrait
            photo keeps its full 3:4 shape; the landscape one stretches to match. */
         @media (min-width: 900px) {
