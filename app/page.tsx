@@ -27,8 +27,6 @@ export default function Home() {
         .t-page .section { padding-block: clamp(4.5rem, 7vw, 6rem); }
         /* Touch screens keep :hover after a tap, so the button looked pressed. */
         @media (hover: none) {
-          .t-page .obsidian-discover-button:hover .obsidian-discover-button__fill { width: 52px; }
-          .t-page .obsidian-discover-button:hover .obsidian-discover-button__icon { transform: none; }
           .t-page .btn-pill:hover { border-color: var(--rule-strong); background-color: transparent; }
         }
       `}</style>

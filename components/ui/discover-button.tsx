@@ -20,11 +20,8 @@ export function DiscoverButton({ label, href, external = false, className, onCli
   const Icon = external ? ArrowUpRight : ArrowRight;
   const face = (
     <>
-      <span className="obsidian-discover-button__fill" aria-hidden="true" />
-      <span className="obsidian-discover-button__icon" aria-hidden="true">
-        <Icon size={22} strokeWidth={2.25} />
-      </span>
-      <span className="obsidian-discover-button__text">{label}</span>
+      {label}
+      <Icon className="obsidian-discover-button__icon" size={20} strokeWidth={2.25} aria-hidden="true" />
     </>
   );
 
