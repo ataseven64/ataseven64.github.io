@@ -104,19 +104,8 @@ export default function Nav() {
               letterSpacing: "-0.02em",
               display: "inline-flex",
               alignItems: "center",
-              gap: "0.6rem",
             }}
           >
-            <span
-              aria-hidden="true"
-              style={{
-                width: "8px",
-                height: "8px",
-                borderRadius: "50%",
-                backgroundColor: "var(--accent)",
-                boxShadow: "0 0 12px var(--accent-dim)",
-              }}
-            />
             {site.name}
           </Link>
           <div className="nav-social" data-scrolled={scrolled}>

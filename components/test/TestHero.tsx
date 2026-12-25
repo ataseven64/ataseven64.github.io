@@ -59,7 +59,7 @@ export default function TestHero() {
       </div>
       <style>{`
         .t-hero { position: relative; overflow: hidden; padding-block: 6rem 3.5rem; }
-        .t-hero-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; color: var(--support); }
+        .t-hero-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; color: var(--paper); }
         .t-hero-title { font-size: clamp(2.75rem, 6.2vw, 5.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; margin-bottom: 1.25rem; }
         .t-hero-cta { --nudge: translateY(3px); }
         .t-hero-flip { color: var(--accent); }
@@ -77,10 +77,11 @@ export default function TestHero() {
         }
         /* Short laptop screens: keep the buttons clear of the bottom bar. */
         @media (min-width: 900px) and (max-height: 860px) {
-          .t-hero { padding-block: 5.25rem 6rem; }
+          .t-hero { padding-block: 6.25rem 6rem; }
           .t-hero-sub { margin-bottom: 1.9rem; }
           .t-hero-degrees { margin-bottom: 1.9rem; }
         }
+        @media (min-width: 900px) and (max-height: 800px) { .t-hero { padding-top: 5.25rem; } }
       `}</style>
     </section>
   );
