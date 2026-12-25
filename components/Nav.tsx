@@ -31,8 +31,8 @@ function LinkedInIcon() {
 // Same names and order as the sections on the page.
 const items: { label: string; short?: string; section: string; wideOnly?: boolean }[] = [
   { label: "About", section: "about" },
-  { label: "AI & tools", short: "AI", section: "ai" },
   { label: "Work", section: "work" },
+  { label: "AI & tools", short: "AI", section: "ai" },
   { label: "Life", section: "life", wideOnly: true },
   { label: "Contact", section: "contact" },
 ];
